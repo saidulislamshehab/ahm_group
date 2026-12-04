@@ -6,6 +6,7 @@ type DrawerSubmenuKey = "join" | "paperwork" | "resources" | "company" | null;
 
 export function SiteHeader() {
   const [isHidden, setIsHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [expandedSubmenu] = useState<DrawerSubmenuKey>(null);
   const panelRef = useRef<HTMLElement | null>(null);
@@ -33,9 +34,11 @@ export function SiteHeader() {
     let lastScrollY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
+      setIsScrolled(y > 40);
       setIsHidden(y > 120 && y > lastScrollY);
       lastScrollY = y;
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -65,7 +68,7 @@ export function SiteHeader() {
     <>
       <header
         id="site-header"
-        className={`header-wrapper header-transparent${isHidden ? " header-hidden" : ""}`}
+        className={`header-wrapper header-transparent${isScrolled ? " header-scrolled" : ""}${isHidden ? " header-hidden" : ""}`}
       >
         <div className="container">
           <div className="header-content">

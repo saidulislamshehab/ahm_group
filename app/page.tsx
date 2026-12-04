@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { BuildingDevelopmentShowcase } from "@/components/sections/BuildingDevelopmentShowcase";
 import { InteriorDesignShowcase } from "@/components/sections/InteriorDesignShowcase";
+import { IdentitySection } from "@/components/sections/IdentitySection";
 import { FindPropertiesModal } from "@/components/modals/FindPropertiesModal";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <AboutSection />
         <BuildingDevelopmentShowcase />
         <InteriorDesignShowcase />
+        <IdentitySection />
       </main>
       <FindPropertiesModal
         isOpen={isModalOpen}
