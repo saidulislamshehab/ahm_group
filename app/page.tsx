@@ -8,6 +8,7 @@ import { BuildingDevelopmentShowcase } from "@/components/sections/BuildingDevel
 import { InteriorDesignShowcase } from "@/components/sections/InteriorDesignShowcase";
 import { IdentitySection } from "@/components/sections/IdentitySection";
 import { StepsSection } from "@/components/sections/StepsSection";
+import { ClientReviewsSection } from "@/components/sections/ClientReviewsSection";
 import { FindPropertiesModal } from "@/components/modals/FindPropertiesModal";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         <InteriorDesignShowcase />
         <IdentitySection />
         <StepsSection onOpenModal={() => setIsModalOpen(true)} />
+        <ClientReviewsSection />
       </main>
       <FindPropertiesModal
         isOpen={isModalOpen}
