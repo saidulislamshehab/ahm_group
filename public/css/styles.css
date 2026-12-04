@@ -1,6 +1,6 @@
 :root {
-  --font-primary: "Instrument Sans", "Instrument Sans Fallback", Arial, sans-serif;
-  --font-secondary: "Lora", "Lora Fallback", "Times New Roman", serif;
+  --font-primary: "DM Sans", Arial, sans-serif;
+  --font-secondary: "Instrument Serif", Georgia, serif;
   --color-text: #151717;
   --color-bg: #fff;
   --full-width: calc(100vw + var(--scrollbar-width, 0px));
@@ -69,6 +69,15 @@ video {
 
 figure {
   margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-secondary);
 }
 
 h1,

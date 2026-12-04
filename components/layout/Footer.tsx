@@ -135,8 +135,8 @@ export function Footer() {
               <div data-contact="address" className="footer-contact">
                 <div className="footer-contact-label">Head Office</div>
                 <div className="footer-contact-value">
-                  <div>House 42, Road 11, Banani,</div>
-                  <div>Dhaka 1213, Bangladesh</div>
+                  <div>Shajadpur,</div>
+                  <div>Dhaka, Bangladesh</div>
                 </div>
               </div>
 

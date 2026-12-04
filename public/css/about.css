@@ -111,7 +111,7 @@
 }
 
 .about-lead {
-  font-family: "Lora", Georgia, serif;
+  font-family: var(--font-secondary);
   font-size: 2.3rem;
   font-weight: 500;
   line-height: 1.32;
