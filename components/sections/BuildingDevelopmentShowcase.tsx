@@ -128,10 +128,10 @@ export function BuildingDevelopmentShowcase() {
       clearSnapTimer();
       if (idx <= 0) {
         setWithTransition(false);
-        setTrackIndex(total);
+        setTrackIndex(idx + total);
       } else if (idx >= total + 1) {
         setWithTransition(false);
-        setTrackIndex(1);
+        setTrackIndex(idx - total);
       }
     },
     [clearSnapTimer, total]
@@ -140,14 +140,28 @@ export function BuildingDevelopmentShowcase() {
   const goToTrackIndex = useCallback(
     (nextTrackIdx: number) => {
       clearSnapTimer();
-      // Normalize if already sitting on a clone index before advancing
-      let baseIdx = trackIndex;
-      if (baseIdx <= 0) baseIdx = total;
-      if (baseIdx >= total + 1) baseIdx = 1;
-
       const delta = nextTrackIdx - trackIndex;
-      const target = Math.max(0, Math.min(total + 4, baseIdx + delta));
 
+      if (trackIndex <= 0 || trackIndex >= total + 1) {
+        const normalized = trackIndex <= 0 ? trackIndex + total : trackIndex - total;
+        const target = Math.max(0, Math.min(total + 4, normalized + delta));
+        setWithTransition(false);
+        setTrackIndex(normalized);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            setWithTransition(true);
+            setTrackIndex(target);
+            if (target <= 0 || target >= total + 1) {
+              snapTimerRef.current = window.setTimeout(() => {
+                snapIfClone(target);
+              }, 840);
+            }
+          });
+        });
+        return;
+      }
+
+      const target = Math.max(0, Math.min(total + 4, trackIndex + delta));
       setWithTransition(true);
       setTrackIndex(target);
 

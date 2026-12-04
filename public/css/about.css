@@ -473,6 +473,7 @@
 .about-square-btn {
   width: 4.8rem;
   height: 4.8rem;
+  border-radius: 9999px;
   border: 1px solid var(--about-line);
   background: transparent;
   color: #151717;
