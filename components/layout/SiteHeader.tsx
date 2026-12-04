@@ -2,14 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type DropdownKey = "join" | "paperwork" | "resources" | "about" | null;
 type DrawerSubmenuKey = "join" | "paperwork" | "resources" | "company" | null;
 
 export function SiteHeader() {
   const [isHidden, setIsHidden] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<DropdownKey>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [expandedSubmenu, setExpandedSubmenu] = useState<DrawerSubmenuKey>(null);
+  const [expandedSubmenu] = useState<DrawerSubmenuKey>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -43,17 +41,13 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const close = () => setOpenDropdown(null);
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpenDropdown(null);
-        if (drawerOpen) closeDrawer();
+      if (e.key === "Escape" && drawerOpen) {
+        closeDrawer();
       }
     };
-    document.addEventListener("click", close);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("click", close);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [drawerOpen]);
@@ -66,11 +60,6 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [drawerOpen]);
-
-  const toggleDropdown = (key: Exclude<DropdownKey, null>, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setOpenDropdown((prev) => (prev === key ? null : key));
-  };
 
   return (
     <>
@@ -86,177 +75,7 @@ export function SiteHeader() {
               </a>
             </div>
 
-            <nav className="header-nav" aria-label="Primary navigation">
-              <div className="header-nav-item">
-                <a href="https://www.findrealestate.com/search">
-                  <span data-text="Search">Search</span>
-                </a>
-              </div>
-              <div className="header-nav-item">
-                <a href="https://www.findrealestate.com/neighborhoods">
-                  <span data-text="Neighborhoods">Neighborhoods</span>
-                </a>
-              </div>
-              <div className="header-nav-item">
-                <a href="https://www.findrealestate.com/agents">
-                  <span data-text="Agents">Agents</span>
-                </a>
-              </div>
-
-              <div className="header-nav-dropdown">
-                <button
-                  type="button"
-                  className="header-nav-item"
-                  aria-haspopup="menu"
-                  aria-expanded={openDropdown === "join"}
-                  onClick={(e) => toggleDropdown("join", e)}
-                >
-                  <span data-text="Join">Join</span>
-                  <div className={`header-nav-arrow${openDropdown === "join" ? " is-rotated" : ""}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        fillRule="evenodd"
-                        d="M17.566 9.431a.8.8 0 0 1 .005 1.131l-1.78 1.797c-.669.674-1.218 1.229-1.708 1.622-.51.41-1.034.712-1.665.792a3.3 3.3 0 0 1-.83 0c-.63-.08-1.154-.382-1.665-.792-.49-.393-1.04-.948-1.707-1.622l-1.781-1.797A.8.8 0 0 1 7.57 9.436L9.32 11.2c.71.716 1.195 1.205 1.606 1.535.398.32.648.424.866.452q.211.027.424 0c.219-.028.468-.133.866-.452.41-.33.897-.819 1.607-1.535l1.747-1.763a.8.8 0 0 1 1.131-.005"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </button>
-                <div
-                  id="menu-join"
-                  className={`drop-menu${openDropdown === "join" ? " is-open" : ""}`}
-                  role="menu"
-                >
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/new-york-city" role="menuitem">
-                    New York City
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/miami" role="menuitem">
-                    Miami
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/east-hampton" role="menuitem">
-                    East Hampton
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/philadelphia" role="menuitem">
-                    Philadelphia
-                  </a>
-                  <span className="drop-menu-item is-disabled" aria-disabled="true" role="menuitem">
-                    Boston (coming soon)
-                  </span>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/hoboken" role="menuitem">
-                    Hoboken
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/saratoga" role="menuitem">
-                    Saratoga
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/join/staten-island" role="menuitem">
-                    Staten Island
-                  </a>
-                </div>
-              </div>
-
-              <div className="header-nav-dropdown">
-                <button
-                  type="button"
-                  className="header-nav-item"
-                  aria-haspopup="menu"
-                  aria-expanded={openDropdown === "paperwork"}
-                  onClick={(e) => toggleDropdown("paperwork", e)}
-                >
-                  <span data-text="Paperwork">Paperwork</span>
-                  <div className={`header-nav-arrow${openDropdown === "paperwork" ? " is-rotated" : ""}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        fillRule="evenodd"
-                        d="M17.566 9.431a.8.8 0 0 1 .005 1.131l-1.78 1.797c-.669.674-1.218 1.229-1.708 1.622-.51.41-1.034.712-1.665.792a3.3 3.3 0 0 1-.83 0c-.63-.08-1.154-.382-1.665-.792-.49-.393-1.04-.948-1.707-1.622l-1.781-1.797A.8.8 0 0 1 7.57 9.436L9.32 11.2c.71.716 1.195 1.205 1.606 1.535.398.32.648.424.866.452q.211.027.424 0c.219-.028.468-.133.866-.452.41-.33.897-.819 1.607-1.535l1.747-1.763a.8.8 0 0 1 1.131-.005"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </button>
-                <div
-                  id="menu-paperwork"
-                  className={`drop-menu${openDropdown === "paperwork" ? " is-open" : ""}`}
-                  role="menu"
-                >
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/paperwork" role="menuitem">
-                    Paperwork Overview
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/mortgage-services" role="menuitem">
-                    Mortgage Services
-                  </a>
-                </div>
-              </div>
-
-              <div className="header-nav-dropdown">
-                <button
-                  type="button"
-                  className="header-nav-item"
-                  aria-haspopup="menu"
-                  aria-expanded={openDropdown === "resources"}
-                  onClick={(e) => toggleDropdown("resources", e)}
-                >
-                  <span data-text="Resources">Resources</span>
-                  <div className={`header-nav-arrow${openDropdown === "resources" ? " is-rotated" : ""}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        fillRule="evenodd"
-                        d="M17.566 9.431a.8.8 0 0 1 .005 1.131l-1.78 1.797c-.669.674-1.218 1.229-1.708 1.622-.51.41-1.034.712-1.665.792a3.3 3.3 0 0 1-.83 0c-.63-.08-1.154-.382-1.665-.792-.49-.393-1.04-.948-1.707-1.622l-1.781-1.797A.8.8 0 0 1 7.57 9.436L9.32 11.2c.71.716 1.195 1.205 1.606 1.535.398.32.648.424.866.452q.211.027.424 0c.219-.028.468-.133.866-.452.41-.33.897-.819 1.607-1.535l1.747-1.763a.8.8 0 0 1 1.131-.005"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </button>
-                <div
-                  id="menu-resources"
-                  className={`drop-menu${openDropdown === "resources" ? " is-open" : ""}`}
-                  role="menu"
-                >
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/blog" role="menuitem">
-                    Blog
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/guides" role="menuitem">
-                    Guides
-                  </a>
-                </div>
-              </div>
-
-              <div className="header-nav-dropdown">
-                <button
-                  type="button"
-                  className="header-nav-item"
-                  aria-haspopup="menu"
-                  aria-expanded={openDropdown === "about"}
-                  onClick={(e) => toggleDropdown("about", e)}
-                >
-                  <span data-text="About">About</span>
-                  <div className={`header-nav-arrow${openDropdown === "about" ? " is-rotated" : ""}`}>
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <path
-                        fill="currentColor"
-                        fillRule="evenodd"
-                        d="M17.566 9.431a.8.8 0 0 1 .005 1.131l-1.78 1.797c-.669.674-1.218 1.229-1.708 1.622-.51.41-1.034.712-1.665.792a3.3 3.3 0 0 1-.83 0c-.63-.08-1.154-.382-1.665-.792-.49-.393-1.04-.948-1.707-1.622l-1.781-1.797A.8.8 0 0 1 7.57 9.436L9.32 11.2c.71.716 1.195 1.205 1.606 1.535.398.32.648.424.866.452q.211.027.424 0c.219-.028.468-.133.866-.452.41-.33.897-.819 1.607-1.535l1.747-1.763a.8.8 0 0 1 1.131-.005"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </div>
-                </button>
-                <div
-                  id="menu-about"
-                  className={`drop-menu${openDropdown === "about" ? " is-open" : ""}`}
-                  role="menu"
-                >
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/about" role="menuitem">
-                    About Us
-                  </a>
-                  <a className="drop-menu-item" href="https://www.findrealestate.com/contact" role="menuitem">
-                    Contact
-                  </a>
-                </div>
-              </div>
-            </nav>
+            <div className="header-nav" aria-hidden="true" />
 
             <div className="header-actions">
               <button

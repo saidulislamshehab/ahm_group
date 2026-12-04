@@ -4,6 +4,8 @@ import { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { BuildingDevelopmentShowcase } from "@/components/sections/BuildingDevelopmentShowcase";
+import { InteriorDesignShowcase } from "@/components/sections/InteriorDesignShowcase";
 import { FindPropertiesModal } from "@/components/modals/FindPropertiesModal";
 
 export default function Home() {
@@ -18,6 +20,8 @@ export default function Home() {
           onOpenModal={() => setIsModalOpen(true)}
         />
         <AboutSection />
+        <BuildingDevelopmentShowcase />
+        <InteriorDesignShowcase />
       </main>
       <FindPropertiesModal
         isOpen={isModalOpen}

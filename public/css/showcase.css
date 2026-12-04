@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Project Showcase Sections — Building Development & Interior Design
+   Panoramic infinite-loop carousels with drag/touch & lightbox viewer.
+   ========================================================================== */
+
+.showcase-section {
+  --showcase-accent: #7a6248;
+  --showcase-line: rgba(21, 23, 23, 0.14);
+  --showcase-muted: rgba(21, 23, 23, 0.62);
+  position: relative;
+  z-index: 2;
+  background-color: var(--color-bg, #fff);
+  color: var(--color-text, #151717);
+  padding: 8rem 0 10rem;
+  overflow-x: clip;
+}
+
+@media (min-width: 768px) {
+  .showcase-section {
+    padding: 11rem 0 13rem;
+  }
+}
+
+.showcase-section--interior {
+  background-color: #faf9f6;
+}
+
+.showcase-chapter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--showcase-line);
+  padding-top: 2.2rem;
+  font-family: var(--font-primary);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--showcase-muted);
+}
+
+@media (min-width: 768px) {
+  .showcase-chapter-bar {
+    font-size: 1.2rem;
+  }
+}
+
+/* Building Development Synchronized Header (Sheltech-inspired) */
+.building-header-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  margin-top: 4.5rem;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .building-header-grid {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 6rem;
+    align-items: end;
+    margin-top: 6.5rem;
+    margin-bottom: 4.8rem;
+  }
+}
+
+.building-headline {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: 3.6rem;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #151717;
+  animation: showcase-text-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (min-width: 768px) {
+  .building-headline {
+    font-size: 5.6rem;
+  }
+}
+
+.building-meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: showcase-text-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+@media (min-width: 768px) {
+  .building-meta-block {
+    justify-self: end;
+    text-align: right;
+  }
+}
+
+.building-project-name {
+  font-family: var(--font-primary);
+  font-size: 2.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #151717;
+}
+
+@media (min-width: 768px) {
+  .building-project-name {
+    font-size: 2.6rem;
+  }
+}
+
+.building-project-details {
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--showcase-accent);
+}
+
+@media (min-width: 768px) {
+  .building-project-details {
+    font-size: 1.4rem;
+  }
+}
+
+/* Panoramic Carousel Viewport & Track */
+.panoramic-carousel {
+  position: relative;
+  width: 100%;
+}
+
+.panoramic-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #151717;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(21, 23, 23, 0.08);
+}
+
+@media (min-width: 768px) {
+  .panoramic-viewport {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.panoramic-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.panoramic-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.panoramic-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.panoramic-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panoramic-slide.is-current img {
+  transform: scale(1);
+}
+
+.panoramic-slide:not(.is-current) img {
+  transform: scale(1.03);
+}
+
+.panoramic-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 23, 23, 0) 55%,
+    rgba(21, 23, 23, 0.36) 100%
+  );
+  pointer-events: none;
+}
+
+.panoramic-fullview-btn {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 4.4rem;
+  padding: 1rem 1.8rem;
+  background-color: rgba(21, 23, 23, 0.88);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .panoramic-fullview-btn {
+    right: 2.4rem;
+    bottom: 2.2rem;
+  }
+}
+
+.panoramic-fullview-btn:hover {
+  background-color: #fff;
+  color: #151717;
+  border-color: #fff;
+}
+
+.panoramic-fullview-btn svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Interior Caption & Controls Bar (Azimute-inspired) */
+.showcase-footer-bar {
+  margin-top: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+@media (min-width: 768px) {
+  .showcase-footer-bar {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.showcase-caption-col {
+  flex: 1 1;
+}
+
+.interior-slide-title {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #151717;
+  animation: showcase-text-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (min-width: 768px) {
+  .interior-slide-title {
+    font-size: 3.6rem;
+  }
+}
+
+.showcase-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  margin-top: 1.2rem;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--showcase-muted);
+}
+
+.showcase-counter {
+  color: #151717;
+  font-weight: 600;
+}
+
+.showcase-progress-tracks {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 2rem;
+  width: min(40rem, 100%);
+}
+
+.showcase-progress-btn {
+  flex: 1 1;
+  height: 2.2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.showcase-progress-btn::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background-color: rgba(21, 23, 23, 0.16);
+}
+
+.showcase-progress-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background-color: #151717;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.showcase-progress-btn.is-active::after,
+.showcase-progress-btn.is-past::after {
+  transform: translateY(-50%) scaleX(1);
+}
+
+.showcase-hint {
+  margin-top: 1.2rem;
+  font-family: var(--font-primary);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--showcase-muted);
+}
+
+.showcase-arrow-group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.showcase-square-btn {
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 1px solid var(--showcase-line);
+  background: transparent;
+  color: #151717;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.showcase-square-btn:hover {
+  background-color: #151717;
+  border-color: #151717;
+  color: #fff;
+}
+
+.showcase-square-btn svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.interior-stage-wrap {
+  margin-top: 4.2rem;
+}
+
+/* Full-Image Lightbox Viewer */
+.showcase-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: rgba(21, 23, 23, 0.94);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem;
+  color: #fff;
+  animation: showcase-fade-in 0.3s ease-out;
+}
+
+@media (min-width: 768px) {
+  .showcase-lightbox-overlay {
+    padding: 3.6rem 5rem;
+  }
+}
+
+.showcase-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.showcase-lightbox-title {
+  font-family: var(--font-secondary);
+  font-size: 2rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .showcase-lightbox-title {
+    font-size: 2.6rem;
+  }
+}
+
+.showcase-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.8rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.showcase-lightbox-close:hover {
+  background-color: #fff;
+  color: #151717;
+}
+
+.showcase-lightbox-body {
+  flex: 1 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 0;
+  position: relative;
+}
+
+.showcase-lightbox-frame {
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  display: flex;
+}
+
+.showcase-lightbox-frame img {
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.showcase-lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.showcase-lightbox-nav {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.showcase-lightbox-nav button {
+  width: 4.4rem;
+  height: 4.4rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.showcase-lightbox-nav button:hover {
+  background-color: #fff;
+  color: #151717;
+}
+
+.showcase-lightbox-nav svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+@keyframes showcase-text-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.4rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes showcase-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .building-headline,
+  .building-meta-block,
+  .interior-slide-title,
+  .panoramic-track,
+  .panoramic-slide img,
+  .showcase-progress-btn::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
