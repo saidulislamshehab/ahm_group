@@ -102,7 +102,7 @@ export function BuildingDevelopmentShowcase() {
 
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const isAnimatingRef = useRef(false);
+  const snapTimerRef = useRef<number | null>(null);
   const dragStateRef = useRef<{
     active: boolean;
     lockedAxis: "x" | "y" | null;
@@ -116,19 +116,55 @@ export function BuildingDevelopmentShowcase() {
   const activeIndex = ((trackIndex - 1) % total + total) % total;
   const activeProject = BUILDING_PROJECTS[activeIndex];
 
-  const goToTrackIndex = useCallback((nextTrackIdx: number) => {
-    setWithTransition(true);
-    setTrackIndex(nextTrackIdx);
-    isAnimatingRef.current = true;
+  const clearSnapTimer = useCallback(() => {
+    if (snapTimerRef.current !== null) {
+      window.clearTimeout(snapTimerRef.current);
+      snapTimerRef.current = null;
+    }
   }, []);
 
+  const snapIfClone = useCallback(
+    (idx: number) => {
+      clearSnapTimer();
+      if (idx <= 0) {
+        setWithTransition(false);
+        setTrackIndex(total);
+      } else if (idx >= total + 1) {
+        setWithTransition(false);
+        setTrackIndex(1);
+      }
+    },
+    [clearSnapTimer, total]
+  );
+
+  const goToTrackIndex = useCallback(
+    (nextTrackIdx: number) => {
+      clearSnapTimer();
+      // Normalize if already sitting on a clone index before advancing
+      let baseIdx = trackIndex;
+      if (baseIdx <= 0) baseIdx = total;
+      if (baseIdx >= total + 1) baseIdx = 1;
+
+      const delta = nextTrackIdx - trackIndex;
+      const target = Math.max(0, Math.min(total + 4, baseIdx + delta));
+
+      setWithTransition(true);
+      setTrackIndex(target);
+
+      if (target <= 0 || target >= total + 1) {
+        snapTimerRef.current = window.setTimeout(() => {
+          snapIfClone(target);
+        }, 840);
+      }
+    },
+    [clearSnapTimer, snapIfClone, total, trackIndex]
+  );
+
   const handleNext = useCallback(() => {
-    if (isAnimatingRef.current) return;
     goToTrackIndex(trackIndex + 1);
   }, [goToTrackIndex, trackIndex]);
 
   const handlePrev = useCallback(() => {
-    if (isAnimatingRef.current) return;
     goToTrackIndex(trackIndex - 1);
   }, [goToTrackIndex, trackIndex]);
 
@@ -144,24 +180,12 @@ export function BuildingDevelopmentShowcase() {
 
   const handleTrackTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
-    isAnimatingRef.current = false;
-    if (trackIndex === 0) {
-      setWithTransition(false);
-      setTrackIndex(total);
-    } else if (trackIndex >= total + 1) {
-      setWithTransition(false);
-      setTrackIndex(1);
-    }
+    snapIfClone(trackIndex);
   };
 
   useEffect(() => {
-    if (!withTransition) {
-      const id = requestAnimationFrame(() => {
-        isAnimatingRef.current = false;
-      });
-      return () => cancelAnimationFrame(id);
-    }
-  }, [withTransition]);
+    return () => clearSnapTimer();
+  }, [clearSnapTimer]);
 
   // Pause autoplay when section is outside viewport or tab is hidden
   useEffect(() => {
@@ -306,9 +330,13 @@ export function BuildingDevelopmentShowcase() {
           <span>SIGNATURE ARCHITECTURE &middot; A.H.M. GROUP</span>
         </div>
 
-        <div className="building-layout">
-          <div className="building-info-col">
-            <div key={activeProject.id} className="building-text-group">
+        <div
+          className="building-layout"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          <div className="building-info-col" style={{ position: "relative", zIndex: 5 }}>
+            <div key={activeProject.id} className="building-text-group" style={{ minHeight: "26.5rem" }}>
               <h2 id="building-showcase-heading" className="building-headline">
                 {activeProject.headline}
               </h2>
@@ -318,7 +346,7 @@ export function BuildingDevelopmentShowcase() {
               </p>
             </div>
 
-            <div className="building-controls">
+            <div className="building-controls" style={{ position: "relative", zIndex: 6 }}>
               <button
                 type="button"
                 className="building-circle-btn"
@@ -345,11 +373,7 @@ export function BuildingDevelopmentShowcase() {
             </div>
           </div>
 
-          <div
-            className="expanding-carousel-col"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
+          <div className="expanding-carousel-col">
             <div
               ref={viewportRef}
               className={`expanding-viewport${isDragging ? " is-dragging" : ""}`}
@@ -377,7 +401,7 @@ export function BuildingDevelopmentShowcase() {
                       key={`${project.id}-${idx}`}
                       className={`expanding-card${isActive ? " is-active" : ""}${isPast ? " is-past" : ""}${!withTransition ? " is-instant" : ""}`}
                       onClick={() => {
-                        if (idx > trackIndex && !isAnimatingRef.current) {
+                        if (idx > trackIndex) {
                           setAutoplayResetKey((k) => k + 1);
                           goToTrackIndex(idx);
                         }

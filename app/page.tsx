@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { BuildingDevelopmentShowcase } from "@/components/sections/BuildingDevelopmentShowcase";
@@ -27,6 +28,7 @@ export default function Home() {
         <IdentitySection />
         <StepsSection onOpenModal={() => setIsModalOpen(true)} />
       </main>
+      <Footer />
       <FindPropertiesModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

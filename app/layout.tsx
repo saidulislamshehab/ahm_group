@@ -31,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="/css/about.css" />
         <link rel="stylesheet" href="/css/menu-drawer.css" />
         <link rel="stylesheet" href="/css/showcase.css" />
+        <link rel="stylesheet" href="/css/footer.css" />
       </head>
       <body className="min-h-full flex flex-col">
         <SmoothScroll />
