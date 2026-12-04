@@ -695,16 +695,16 @@ input {
   mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 977 423"><g fill="currentColor"><text x="488.5" y="245" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="255" letter-spacing="-6">A.H.M.</text><text x="488.5" y="388" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="112" letter-spacing="12">GROUP</text></g></svg>');
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-size: 23.5rem 10.2rem;
-  mask-size: 23.5rem 10.2rem;
+  -webkit-mask-size: 31rem 13.4rem;
+  mask-size: 31rem 13.4rem;
   -webkit-mask-position: center center;
   mask-position: center center;
 }
 
 @media (min-width: 768px) {
   .hero-composite {
-    -webkit-mask-size: 97.7rem 42.3rem;
-    mask-size: 97.7rem 42.3rem;
+    -webkit-mask-size: 124rem 53.7rem;
+    mask-size: 124rem 53.7rem;
   }
 }
 
@@ -760,21 +760,21 @@ input {
 
 .hero-logo {
   position: absolute;
-  top: calc(50% - 5.1rem);
-  left: calc(50% - 11.75rem);
+  top: calc(50% - 6.7rem);
+  left: calc(50% - 15.5rem);
   z-index: 1;
-  width: 23.5rem;
-  height: 10.2rem;
+  width: 31rem;
+  height: 13.4rem;
   opacity: 0;
   will-change: opacity;
 }
 
 @media (min-width: 768px) {
   .hero-logo {
-    top: calc(50% - 21.15rem);
-    left: calc(50% - 48.85rem);
-    width: 97.7rem;
-    height: 42.3rem;
+    top: calc(50% - 26.85rem);
+    left: calc(50% - 62rem);
+    width: 124rem;
+    height: 53.7rem;
   }
 }
 
@@ -867,10 +867,11 @@ input {
 }
 
 .hero-title h1 {
+  font-family: var(--font-hero), var(--font-primary);
   font-weight: 700;
   font-size: 5.4rem;
   line-height: 100%;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-align: center;
   color: #151717;
 }

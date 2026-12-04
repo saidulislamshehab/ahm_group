@@ -26,6 +26,7 @@ const SLIDES = [
 export function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const floatingCardRef = useRef<HTMLDivElement>(null);
   const showcaseSlidesRef = useRef<HTMLDivElement>(null);
   const marqueeTrackBackRef = useRef<HTMLDivElement>(null);
@@ -83,6 +84,17 @@ export function AboutSection() {
           const progress = (vh - rect.top) / (vh + rect.height);
           const centered = (progress - 0.5) * 2;
           const zoomCurve = Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI);
+
+          if (headingRef.current) {
+            const hRect = headingRef.current.getBoundingClientRect();
+            const enter = Math.max(0, Math.min(1, (vh - hRect.top) / (vh * 0.15)));
+            const exit = Math.max(0, Math.min(1, hRect.bottom / (vh * 0.15)));
+            const vis = Math.min(enter, exit);
+            const yOffset = (1 - vis) * 24;
+            const scale = 0.96 + vis * 0.04;
+            headingRef.current.style.opacity = vis.toFixed(3);
+            headingRef.current.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          }
 
           if (floatingCardRef.current) {
             const cardY = window.innerWidth >= 768 ? -centered * 32 : -centered * 14;
@@ -142,7 +154,7 @@ export function AboutSection() {
         </div>
 
         <div className="about-intro-grid">
-          <h2 id="about-heading" className="about-heading about-reveal">
+          <h2 id="about-heading" ref={headingRef} className="about-heading">
             <span className="about-heading-line">
               <span className="about-heading-upright">Spaces Built</span>
             </span>
