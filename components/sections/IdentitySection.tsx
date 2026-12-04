@@ -43,47 +43,60 @@ export function IdentitySection() {
     const cards = cardRefs.current.filter((c): c is HTMLDivElement => c !== null);
     const revealEls = Array.from(root.querySelectorAll<HTMLElement>(".identity-reveal"));
 
-    let observer: IntersectionObserver | undefined;
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealEls.forEach((el) => el.classList.add("is-visible"));
+            cards.forEach((card, idx) => {
+              card.style.transitionDelay = `${idx * 180}ms`;
+              card.classList.add("is-visible");
+            });
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.22 }
+    );
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      observer.observe(root);
+    } else {
       cards.forEach((c) => c.classList.add("is-visible"));
       revealEls.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              revealEls.forEach((el) => el.classList.add("is-visible"));
-              cards.forEach((card, idx) => {
-                card.style.transitionDelay = `${idx * 110}ms`;
-                card.classList.add("is-visible");
-              });
-              observer?.disconnect();
-            }
-          });
-        },
-        { threshold: 0.18 }
-      );
-      observer.observe(root);
     }
 
     let rafId = 0;
     if (!prefersReducedMotion) {
+      let smoothCentered = 0;
+      let smoothProgress = 0;
+      let hasInit = false;
+
       const animate = () => {
         const rect = root.getBoundingClientRect();
         const vh = window.innerHeight || 900;
-        const inView = rect.bottom > -100 && rect.top < vh + 100;
+        const inView = rect.bottom > -120 && rect.top < vh + 120;
 
         if (inView) {
-          const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-          const centered = (progress - 0.5) * 2;
-          const zoomCurve = Math.sin(progress * Math.PI);
+          const targetProgress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+          const targetCentered = (targetProgress - 0.5) * 2;
+
+          if (!hasInit) {
+            smoothProgress = targetProgress;
+            smoothCentered = targetCentered;
+            hasInit = true;
+          } else {
+            smoothProgress += (targetProgress - smoothProgress) * 0.08;
+            smoothCentered += (targetCentered - smoothCentered) * 0.08;
+          }
+
+          const zoomCurve = Math.sin(smoothProgress * Math.PI);
 
           CHEVRONS.forEach((_item, idx) => {
             const img = imgRefs.current[idx];
             if (img) {
-              const scale = 1.03 + zoomCurve * 0.06;
-              const shiftY = centered * (idx % 2 === 0 ? -8 : 8);
-              img.style.transform = `translate3d(0, ${shiftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+              const scale = 1.04 + zoomCurve * 0.07;
+              const shiftX = smoothCentered * (idx % 2 === 0 ? -12 : 12);
+              img.style.transform = `translate3d(${shiftX.toFixed(2)}px, 0, 0) scale(${scale.toFixed(4)})`;
             }
           });
         }

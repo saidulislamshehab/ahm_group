@@ -21,7 +21,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Residential",
     series: "Sapphire Series",
     location: "Dhanmondi",
-    src: "/assets/building-development/portrait-01.jpg",
+    src: "/assets/building-development/project-01.jpg",
     alt: "A.H.M. Winter Berry residential architectural facade",
   },
   {
@@ -31,7 +31,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Residential",
     series: "Signature Series",
     location: "Dhanmondi",
-    src: "/assets/building-development/portrait-02.jpg",
+    src: "/assets/building-development/project-02.jpg",
     alt: "A.H.M. Prottasha vertical architectural tower",
   },
   {
@@ -41,7 +41,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Commercial",
     series: "Landmark Series",
     location: "Banasree",
-    src: "/assets/building-development/portrait-03.jpg",
+    src: "/assets/building-development/project-03.jpg",
     alt: "A.H.M. Legacy Plaza commercial architectural exterior",
   },
   {
@@ -51,7 +51,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Commercial",
     series: "Skyline Series",
     location: "Kakrail",
-    src: "/assets/building-development/portrait-04.jpg",
+    src: "/assets/building-development/building-01.jpg",
     alt: "A.H.M. Cityscape Heights modern glass tower",
   },
   {
@@ -61,7 +61,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Commercial",
     series: "Sapphire Series",
     location: "Mohammadpur",
-    src: "/assets/building-development/portrait-05.jpg",
+    src: "/assets/building-development/building-02.jpg",
     alt: "A.H.M. MH Heights contemporary commercial architecture",
   },
   {
@@ -71,7 +71,7 @@ const BUILDING_PROJECTS: BuildingProject[] = [
     category: "Commercial",
     series: "Signature Series",
     location: "Tejgaon",
-    src: "/assets/building-development/portrait-06.jpg",
+    src: "/assets/building-development/building-04.jpg",
     alt: "A.H.M. Meridian Tower architectural render",
   },
 ];

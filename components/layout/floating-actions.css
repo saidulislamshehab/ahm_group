@@ -1,0 +1,80 @@
+.floating-actions {
+  position: fixed;
+  right: 2rem;
+  bottom: 2.4rem;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .floating-actions {
+    right: 3.2rem;
+    bottom: 3.2rem;
+  }
+}
+
+.floating-action-btn {
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(21, 23, 23, 0.28);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #151717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.3s ease;
+}
+
+.floating-action-btn:hover {
+  transform: translateY(-2px);
+  background-color: #151717;
+  border-color: #151717;
+  color: #ffffff;
+}
+
+.floating-action-btn svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+/* Scroll direction arrow (only visible while actively scrolling) */
+.floating-scroll-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 1.2rem, 0) scale(0.85);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.floating-scroll-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Dark theme support */
+html.dark .floating-action-btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(30, 31, 31, 0.72);
+  color: #f2f2f0;
+}
+
+html.dark .floating-action-btn:hover {
+  background-color: #f2f2f0;
+  border-color: #f2f2f0;
+  color: #1e1f1f;
+}

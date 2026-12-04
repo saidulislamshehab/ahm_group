@@ -1,0 +1,263 @@
+.services-section {
+  position: relative;
+  background-color: #1e1f1f;
+  color: #f2f2f0;
+  padding: 8rem 0 9rem;
+}
+
+@media (min-width: 768px) {
+  .services-section {
+    padding: 10rem 0 11rem;
+  }
+}
+
+.services-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .services-header {
+    grid-template-columns: 0.9fr 1.25fr;
+    align-items: start;
+  }
+}
+
+.services-eyebrow {
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: rgba(242, 242, 240, 0.85);
+}
+
+.services-heading {
+  font-family: var(--font-primary);
+  font-size: clamp(3.4rem, 4vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.services-heading-muted {
+  display: block;
+  color: #7c8080;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.services-row {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  padding: 5.2rem 0;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .services-row {
+    padding: 6.4rem 0;
+  }
+}
+
+.services-row-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.06);
+  will-change: clip-path, transform;
+  transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.services-row-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.services-row-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 21, 21, 0.82) 0%,
+    rgba(20, 21, 21, 0.56) 50%,
+    rgba(20, 21, 21, 0.72) 100%
+  );
+}
+
+.services-row:hover .services-row-bg,
+.services-row:focus-visible .services-row-bg {
+  clip-path: inset(0 0 0% 0);
+  transform: scale(1);
+}
+
+.services-row-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .services-row-inner {
+    grid-template-columns: 0.9fr 1fr auto;
+    gap: 4rem;
+  }
+}
+
+.services-row-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.4rem;
+}
+
+.services-num {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.3rem;
+}
+
+.services-desc {
+  font-family: var(--font-primary);
+  font-size: 1.65rem;
+  line-height: 1.55;
+  color: rgba(242, 242, 240, 0.88);
+  max-width: 38rem;
+  margin: 0;
+}
+
+.services-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-primary);
+  font-size: clamp(5.2rem, 7vw, 10rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  justify-self: start;
+}
+
+.services-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.5rem;
+  height: 2px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services-row:hover .services-title::after,
+.services-row:focus-visible .services-title::after {
+  transform: scaleX(1);
+}
+
+.services-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  opacity: 0;
+  transform: translate3d(-1.4rem, 0, 0);
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.services-row:hover .services-arrow,
+.services-row:focus-visible .services-arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.services-arrow svg {
+  width: 3.6rem;
+  height: 3.6rem;
+}
+
+.services-footer {
+  margin-top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+}
+
+.services-footer-copy {
+  max-width: 56rem;
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 2.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.services-footer-muted {
+  color: #7c8080;
+}
+
+.services-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 2.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.services-cta-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #1e1f1f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-row-bg,
+  .services-title::after,
+  .services-arrow {
+    transition: none;
+  }
+}
