@@ -39,13 +39,13 @@
    1. Building Development Showcase (Sheltech-inspired Expanding Carousel)
    ========================================================================== */
 .building-showcase {
-  padding: 9rem 0 11rem;
+  padding: 4.5rem 0 11rem;
   overflow-x: clip;
 }
 
 @media (min-width: 768px) {
   .building-showcase {
-    padding: 12rem 0 14rem;
+    padding: 6rem 0 14rem;
   }
 }
 

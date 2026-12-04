@@ -12,13 +12,13 @@
   z-index: 2;
   background-color: var(--color-bg, #fff);
   color: var(--color-text, #151717);
-  padding: 8rem 0 10rem;
+  padding: 8rem 0 4.5rem;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .about-section {
-    padding: 13rem 0 16rem;
+    padding: 13rem 0 6.5rem;
   }
 }
 
