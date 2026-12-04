@@ -16,6 +16,13 @@
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
+@media (max-width: 767px) {
+  .theme-toggle-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .theme-toggle-btn:hover {
   background-color: rgba(21, 23, 23, 0.06);
   border-color: rgba(21, 23, 23, 0.35);
@@ -165,14 +172,30 @@ html.dark .about-square-btn:hover {
 
 /* Building & Interior Showcase Sections */
 html.dark .showcase-section {
+  --showcase-line: rgba(255, 255, 255, 0.14);
+  --showcase-muted: #9a9e9e;
+  --showcase-accent: #c8b296;
   background-color: #1e1f1f;
   color: #f2f2f0;
 }
 
 html.dark .showcase-section h2,
 html.dark .showcase-section h3,
-html.dark .showcase-section p {
+html.dark .showcase-section p,
+html.dark .building-headline,
+html.dark .building-project-name {
   color: #f2f2f0;
+}
+
+html.dark .building-circle-btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f2f2f0;
+}
+
+html.dark .building-circle-btn:hover {
+  background-color: #f2f2f0;
+  border-color: #f2f2f0;
+  color: #1e1f1f;
 }
 
 /* Identity (Chevron) Section */

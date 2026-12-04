@@ -392,6 +392,13 @@
   .footer-copyright-container {
     flex-direction: row;
     font-size: 1.6rem;
+    padding-right: 7.2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .footer-copyright-container {
+    padding-right: 0;
   }
 }
 

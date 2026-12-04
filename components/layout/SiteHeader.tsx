@@ -189,7 +189,6 @@ export function SiteHeader() {
             <div className="nav-drawer-item" style={{ ["--item-index" as string]: 2 }}>
               <a
                 className="nav-drawer-link"
-                href="https://www.findrealestate.com/search"
                 data-drawer-disabled="true"
                 aria-disabled="true"
                 onClick={(e) => {
@@ -204,7 +203,6 @@ export function SiteHeader() {
             <div className="nav-drawer-item" style={{ ["--item-index" as string]: 3 }}>
               <a
                 className="nav-drawer-link"
-                href="https://www.findrealestate.com/neighborhoods"
                 data-drawer-disabled="true"
                 aria-disabled="true"
                 onClick={(e) => {
@@ -219,7 +217,6 @@ export function SiteHeader() {
             <div className="nav-drawer-item" style={{ ["--item-index" as string]: 4 }}>
               <a
                 className="nav-drawer-link"
-                href="https://www.findrealestate.com/agents"
                 data-drawer-disabled="true"
                 aria-disabled="true"
                 onClick={(e) => {
@@ -253,14 +250,14 @@ export function SiteHeader() {
               </button>
               <div id="drawer-sub-join" className={`nav-drawer-submenu${expandedSubmenu === "join" ? " is-expanded" : ""}`}>
                 <div className="nav-drawer-submenu-inner">
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/new-york-city">New York City</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/miami">Miami</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/east-hampton">East Hampton</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/philadelphia">Philadelphia</a>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">New York City</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Miami</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">East Hampton</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Philadelphia</span>
                   <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Boston (coming soon)</span>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/hoboken">Hoboken</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/saratoga">Saratoga</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/staten-island">Staten Island</a>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Hoboken</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Saratoga</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Staten Island</span>
                 </div>
               </div>
             </div>
@@ -287,8 +284,8 @@ export function SiteHeader() {
               </button>
               <div id="drawer-sub-paperwork" className={`nav-drawer-submenu${expandedSubmenu === "paperwork" ? " is-expanded" : ""}`}>
                 <div className="nav-drawer-submenu-inner">
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/paperwork">Paperwork Overview</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/mortgage-services">Mortgage Services</a>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Paperwork Overview</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Mortgage Services</span>
                 </div>
               </div>
             </div>
@@ -315,8 +312,8 @@ export function SiteHeader() {
               </button>
               <div id="drawer-sub-resources" className={`nav-drawer-submenu${expandedSubmenu === "resources" ? " is-expanded" : ""}`}>
                 <div className="nav-drawer-submenu-inner">
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/blog">Blog</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/guides">Guides</a>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Blog</span>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Guides</span>
                 </div>
               </div>
             </div>
@@ -343,8 +340,8 @@ export function SiteHeader() {
               </button>
               <div id="drawer-sub-company" className={`nav-drawer-submenu${expandedSubmenu === "company" ? " is-expanded" : ""}`}>
                 <div className="nav-drawer-submenu-inner">
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/about">About Us</a>
-                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/contact">Contact</a>
+                  <a className="nav-drawer-sublink" href="#about-section" onClick={closeDrawer}>About Us</a>
+                  <a className="nav-drawer-sublink" href="#site-footer" onClick={closeDrawer}>Contact</a>
                 </div>
               </div>
             </div>
@@ -353,30 +350,70 @@ export function SiteHeader() {
           <div className="nav-drawer-footer">
             <h3 className="nav-drawer-social-title">Follow Us</h3>
             <div className="nav-drawer-socials">
-              <a className="nav-drawer-social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <a
+                className="nav-drawer-social-link"
+                aria-label="Instagram"
+                aria-disabled="true"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <rect width="16" height="16" x="4" y="4" rx="4.5" stroke="currentColor" strokeWidth="1.5" />
                   <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.5" />
                   <circle cx="16.8" cy="7.2" r="0.9" fill="currentColor" />
                 </svg>
               </a>
-              <a className="nav-drawer-social-link" href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+              <a
+                className="nav-drawer-social-link"
+                aria-label="Facebook"
+                aria-disabled="true"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M14.5 8H16V5h-2a4 4 0 0 0-4 4v2H8v3h2v6h3v-6h2.5l.5-3H13V9a1 1 0 0 1 1-1z" />
                 </svg>
               </a>
-              <a className="nav-drawer-social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a
+                className="nav-drawer-social-link"
+                aria-label="LinkedIn"
+                aria-disabled="true"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M8 10v7M8 7.5v.01M12 17v-7m0 2.2A2.8 2.8 0 0 1 17 14v3" />
                 </svg>
               </a>
-              <a className="nav-drawer-social-link" href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <a
+                className="nav-drawer-social-link"
+                aria-label="YouTube"
+                aria-disabled="true"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <rect width="18" height="12.5" x="3" y="5.75" rx="3.2" stroke="currentColor" strokeWidth="1.5" />
                   <path fill="currentColor" d="M10.5 9.6v4.8l4.2-2.4z" />
                 </svg>
               </a>
-              <a className="nav-drawer-social-link" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X">
+              <a
+                className="nav-drawer-social-link"
+                aria-label="X"
+                aria-disabled="true"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M5 5l14 14M19 5L5 19" />
                 </svg>

@@ -16,11 +16,11 @@ const FOOTER_NAV_ITEMS: FooterNavItem[] = [
   { label: "Client Portal", href: "#portal", enabled: false },
 ];
 
-const FOOTER_SOCIALS = [
-  { label: "Facebook", href: "https://facebook.com/", enabled: false },
-  { label: "Instagram", href: "https://instagram.com/", enabled: false },
-  { label: "Youtube", href: "https://youtube.com/", enabled: false },
-  { label: "Linkedin", href: "https://linkedin.com/", enabled: false },
+const FOOTER_SOCIALS: Array<{ label: string; href?: string; enabled: boolean }> = [
+  { label: "Facebook", enabled: false },
+  { label: "Instagram", enabled: false },
+  { label: "Youtube", enabled: false },
+  { label: "Linkedin", enabled: false },
 ];
 
 const LEGAL_LINKS = [
@@ -183,7 +183,7 @@ export function Footer() {
               {FOOTER_SOCIALS.map((social) => (
                 <a
                   key={social.label}
-                  href={social.href}
+                  href={social.enabled ? social.href : undefined}
                   className="footer-social-link"
                   aria-disabled={!social.enabled || undefined}
                   onClick={(e) => {

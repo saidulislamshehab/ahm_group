@@ -473,6 +473,8 @@
 .about-square-btn {
   width: 4.8rem;
   height: 4.8rem;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 9999px;
   border: 1px solid var(--about-line);
   background: transparent;

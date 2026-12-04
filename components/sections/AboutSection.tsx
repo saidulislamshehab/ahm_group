@@ -333,7 +333,11 @@ export function AboutSection() {
                 </button>
               </div>
 
-              <a className="button-round color-primary" href="https://www.findrealestate.com/about">
+              <a
+                className="button-round color-primary"
+                aria-disabled="true"
+                onClick={(e) => e.preventDefault()}
+              >
                 <div className="button-content">
                   <div className="button-round-text">
                     <span data-text="Our Story">Our Story</span>

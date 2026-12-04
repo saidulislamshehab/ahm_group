@@ -51,7 +51,7 @@
 
 .building-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4.5rem;
   margin-top: 5rem;
   align-items: start;
@@ -59,7 +59,7 @@
 
 @media (min-width: 768px) {
   .building-layout {
-    grid-template-columns: 38% 1fr;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
     gap: 5rem;
     margin-top: 7rem;
   }
@@ -77,14 +77,15 @@
 }
 
 .building-headline {
-  font-family: "Lora", Georgia, serif;
+  font-family: var(--font-secondary);
   font-style: italic;
   font-weight: 400;
-  font-size: 3.1rem;
+  font-size: clamp(2.8rem, 3.1rem, 3.4rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
   text-transform: none;
   color: #151717;
+  overflow-wrap: break-word;
   animation: showcase-text-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -137,6 +138,8 @@
 .building-circle-btn {
   width: 5rem;
   height: 5rem;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(21, 23, 23, 0.28);
   background: transparent;
@@ -172,14 +175,15 @@
 
 /* Expanding Portrait Carousel Track (Right Column, extends beyond right edge) */
 .expanding-carousel-col {
-  --card-small-w: 20rem;
-  --card-small-h: 28rem;
-  --card-active-w: 29rem;
-  --card-active-h: 41rem;
-  --card-gap: 1.8rem;
+  --card-small-w: 17.5rem;
+  --card-small-h: 24.5rem;
+  --card-active-w: 25.5rem;
+  --card-active-h: 36rem;
+  --card-gap: 1.6rem;
   --expanding-step: calc(var(--card-small-w) + var(--card-gap));
   position: relative;
   width: 100%;
+  min-width: 0;
   min-height: calc(var(--card-active-h) + 2rem);
 }
 

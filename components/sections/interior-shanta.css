@@ -2,6 +2,7 @@
   position: relative;
   width: 100%;
   min-height: 82vh;
+  min-height: 82svh;
   background-color: #151717;
   color: #ffffff;
   overflow: hidden;
@@ -12,6 +13,7 @@
 @media (min-width: 768px) {
   .interior-shanta-section {
     min-height: 88vh;
+    min-height: 88svh;
   }
 }
 
@@ -310,7 +312,7 @@
 /* Bottom-right inset preview card */
 .interior-shanta-preview {
   position: relative;
-  width: 24rem;
+  width: min(24rem, 100%);
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
