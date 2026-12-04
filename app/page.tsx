@@ -169,16 +169,30 @@ export default function Home() {
             </nav>
 
             <div className="header-actions">
-              <a className="button-round color-primary" href="https://app.findrealestate.com/login">
-                <div className="button-content">
-                  <div className="button-round-text">
-                    <span data-text="Sign In">Sign In</span>
-                  </div>
-                </div>
-              </a>
+              <button
+                type="button"
+                className="menu-trigger-btn"
+                data-menu-open=""
+                aria-label="Open navigation menu"
+                aria-controls="nav-drawer-panel"
+                aria-expanded="false"
+              >
+                <span>MENU</span>
+                <span className="menu-trigger-lines" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                </span>
+              </button>
             </div>
 
-            <button id="burger-btn" className="burger-btn" aria-label="Menu control" aria-expanded="false">
+            <button
+              type="button"
+              className="burger-btn"
+              data-menu-open=""
+              aria-label="Open navigation menu"
+              aria-controls="nav-drawer-panel"
+              aria-expanded="false"
+            >
               <span></span>
               <span></span>
             </button>
@@ -186,41 +200,189 @@ export default function Home() {
         </div>
       </header>
 
-      <div id="mobile-menu" className="mobile-menu">
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/search">
-          Search
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/neighborhoods">
-          Neighborhoods
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/agents">
-          Agents
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/join/new-york-city">
-          Join
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/paperwork">
-          Paperwork
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/blog">
-          Resources
-        </a>
-        <a className="mobile-menu-item" href="https://www.findrealestate.com/about">
-          About
-        </a>
-        <div style={{ marginTop: "auto" }}>
-          <a
-            className="button-round color-primary"
-            style={{ width: "100%", textAlign: "center" }}
-            href="https://app.findrealestate.com/login"
-          >
-            <div className="button-content">
-              <div className="button-round-text">
-                <span data-text="Sign In">Sign In</span>
+      <div id="nav-drawer-overlay" className="nav-drawer-overlay" aria-hidden="true">
+        <aside id="nav-drawer-panel" className="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div className="nav-drawer-header">
+            <button id="nav-drawer-close" type="button" className="nav-drawer-close" aria-label="Close navigation menu">
+              <span>CLOSE</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <nav className="nav-drawer-nav" aria-label="Drawer navigation">
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 0 }}>
+              <a className="nav-drawer-link" href="#hero-root" data-drawer-close-on-click="">
+                Home
+              </a>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 1 }}>
+              <a className="nav-drawer-link" href="#about-section" data-drawer-close-on-click="">
+                About
+              </a>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 2 }}>
+              <a className="nav-drawer-link" href="https://www.findrealestate.com/search" data-drawer-disabled="true" aria-disabled="true">
+                Search
+              </a>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 3 }}>
+              <a className="nav-drawer-link" href="https://www.findrealestate.com/neighborhoods" data-drawer-disabled="true" aria-disabled="true">
+                Neighborhoods
+              </a>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 4 }}>
+              <a className="nav-drawer-link" href="https://www.findrealestate.com/agents" data-drawer-disabled="true" aria-disabled="true">
+                Agents
+              </a>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 5 }}>
+              <button
+                type="button"
+                className="nav-drawer-subtoggle"
+                data-drawer-subtoggle="drawer-sub-join"
+                data-drawer-disabled="true"
+                aria-disabled="true"
+                aria-expanded="false"
+                aria-controls="drawer-sub-join"
+              >
+                <span>Join</span>
+                <span className="nav-drawer-arrow" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="drawer-sub-join" className="nav-drawer-submenu">
+                <div className="nav-drawer-submenu-inner">
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/new-york-city">New York City</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/miami">Miami</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/east-hampton">East Hampton</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/philadelphia">Philadelphia</a>
+                  <span className="nav-drawer-sublink is-disabled" aria-disabled="true">Boston (coming soon)</span>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/hoboken">Hoboken</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/saratoga">Saratoga</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/join/staten-island">Staten Island</a>
+                </div>
               </div>
             </div>
-          </a>
-        </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 6 }}>
+              <button
+                type="button"
+                className="nav-drawer-subtoggle"
+                data-drawer-subtoggle="drawer-sub-paperwork"
+                data-drawer-disabled="true"
+                aria-disabled="true"
+                aria-expanded="false"
+                aria-controls="drawer-sub-paperwork"
+              >
+                <span>Paperwork</span>
+                <span className="nav-drawer-arrow" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="drawer-sub-paperwork" className="nav-drawer-submenu">
+                <div className="nav-drawer-submenu-inner">
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/paperwork">Paperwork Overview</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/mortgage-services">Mortgage Services</a>
+                </div>
+              </div>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 7 }}>
+              <button
+                type="button"
+                className="nav-drawer-subtoggle"
+                data-drawer-subtoggle="drawer-sub-resources"
+                data-drawer-disabled="true"
+                aria-disabled="true"
+                aria-expanded="false"
+                aria-controls="drawer-sub-resources"
+              >
+                <span>Resources</span>
+                <span className="nav-drawer-arrow" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="drawer-sub-resources" className="nav-drawer-submenu">
+                <div className="nav-drawer-submenu-inner">
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/blog">Blog</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/guides">Guides</a>
+                </div>
+              </div>
+            </div>
+
+            <div className="nav-drawer-item" style={{ ["--item-index" as string]: 8 }}>
+              <button
+                type="button"
+                className="nav-drawer-subtoggle"
+                data-drawer-subtoggle="drawer-sub-company"
+                data-drawer-disabled="true"
+                aria-disabled="true"
+                aria-expanded="false"
+                aria-controls="drawer-sub-company"
+              >
+                <span>Company</span>
+                <span className="nav-drawer-arrow" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div id="drawer-sub-company" className="nav-drawer-submenu">
+                <div className="nav-drawer-submenu-inner">
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/about">About Us</a>
+                  <a className="nav-drawer-sublink" href="https://www.findrealestate.com/contact">Contact</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          <div className="nav-drawer-footer">
+            <h3 className="nav-drawer-social-title">Follow Us</h3>
+            <div className="nav-drawer-socials">
+              <a className="nav-drawer-social-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <rect width="16" height="16" x="4" y="4" rx="4.5" stroke="currentColor" strokeWidth="1.5" />
+                  <circle cx="12" cy="12" r="3.5" stroke="currentColor" strokeWidth="1.5" />
+                  <circle cx="16.8" cy="7.2" r="0.9" fill="currentColor" />
+                </svg>
+              </a>
+              <a className="nav-drawer-social-link" href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M14.5 8H16V5h-2a4 4 0 0 0-4 4v2H8v3h2v6h3v-6h2.5l.5-3H13V9a1 1 0 0 1 1-1z" />
+                </svg>
+              </a>
+              <a className="nav-drawer-social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M8 10v7M8 7.5v.01M12 17v-7m0 2.2A2.8 2.8 0 0 1 17 14v3" />
+                </svg>
+              </a>
+              <a className="nav-drawer-social-link" href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <rect width="18" height="12.5" x="3" y="5.75" rx="3.2" stroke="currentColor" strokeWidth="1.5" />
+                  <path fill="currentColor" d="M10.5 9.6v4.8l4.2-2.4z" />
+                </svg>
+              </a>
+              <a className="nav-drawer-social-link" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M5 5l14 14M19 5L5 19" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <main>
@@ -552,6 +714,7 @@ export default function Home() {
 
       <Script src="/js/main.js" strategy="afterInteractive" />
       <Script src="/js/about.js" strategy="afterInteractive" />
+      <Script src="/js/menu-drawer.js" strategy="afterInteractive" />
     </>
   );
 }

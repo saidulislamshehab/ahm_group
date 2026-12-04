@@ -1,0 +1,334 @@
+/* ==========================================================================
+   Navbar MENU Button & Animated Right-Side Navigation Drawer
+   Inspired by Shanta Holdings, styled with A.H.M. GROUP typography & palette.
+   ========================================================================== */
+
+/* Navbar MENU trigger button (replaces Sign In in .header-actions) */
+.menu-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: none;
+  border: none;
+  padding: 0.8rem 0;
+  cursor: pointer;
+  color: #151717;
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: opacity 0.25s ease;
+}
+
+.menu-trigger-btn:hover {
+  opacity: 0.7;
+}
+
+.menu-trigger-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 2.6rem;
+  height: 1.8rem;
+}
+
+.menu-trigger-lines span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  border-radius: 9999px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: right center;
+}
+
+.menu-trigger-btn:hover .menu-trigger-lines span:last-child {
+  transform: scaleX(0.72);
+}
+
+/* Full-screen click-outside overlay (keeps underlying page visible & unshifted) */
+.nav-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  visibility: hidden;
+  background-color: rgba(21, 23, 23, 0);
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.55s;
+}
+
+.nav-drawer-overlay.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  background-color: rgba(21, 23, 23, 0.18);
+  transition: background-color 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+/* Right-side Dark Panel (~26% desktop width, 100vh) */
+.nav-drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: 42rem;
+  height: 100vh;
+  height: 100dvh;
+  background-color: #151717;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 3.2rem 3.6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: -2rem 0 6rem rgba(0, 0, 0, 0.32);
+  transform: translate3d(100%, 0, 0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .nav-drawer-panel {
+    width: 26vw;
+    min-width: 34rem;
+    max-width: 48rem;
+    padding: 3.4rem 4.2rem 4rem;
+  }
+}
+
+.nav-drawer-overlay.is-open .nav-drawer-panel {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Top bar with CLOSE button & X icon */
+.nav-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 2.4rem;
+}
+
+.nav-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: none;
+  border: none;
+  padding: 0.6rem 0;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.nav-drawer-close:hover {
+  opacity: 1;
+  color: #c8b296;
+}
+
+.nav-drawer-close svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-drawer-close:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Vertical Navigation List with Staggered Entrance & Reverse Exit */
+.nav-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  margin-top: 1.6rem;
+  margin-bottom: auto;
+}
+
+.nav-drawer-item {
+  opacity: 0;
+  transform: translate3d(3.2rem, 0, 0);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: 0ms;
+}
+
+.nav-drawer-overlay.is-open .nav-drawer-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--item-index, 0) * 45ms + 120ms);
+}
+
+.nav-drawer-link,
+.nav-drawer-subtoggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.35rem 0;
+  text-align: left;
+  font-family: var(--font-primary);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .nav-drawer-link,
+  .nav-drawer-subtoggle {
+    font-size: 2.5rem;
+  }
+}
+
+.nav-drawer-link:hover,
+.nav-drawer-subtoggle:hover,
+.nav-drawer-subtoggle[aria-expanded="true"] {
+  color: #c8b296;
+}
+
+.nav-drawer-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-drawer-subtoggle[aria-expanded="true"] .nav-drawer-arrow {
+  transform: rotate(180deg);
+}
+
+.nav-drawer-arrow svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* Expandable Submenus */
+.nav-drawer-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-drawer-submenu.is-expanded {
+  grid-template-rows: 1fr;
+}
+
+.nav-drawer-submenu-inner {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-left: 1.6rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: 0;
+  margin-bottom: 0;
+  transition: margin 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-drawer-submenu.is-expanded .nav-drawer-submenu-inner {
+  margin-top: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.nav-drawer-sublink {
+  font-family: var(--font-primary);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-drawer-sublink:hover {
+  color: #fff;
+  transform: translateX(0.4rem);
+}
+
+.nav-drawer-sublink.is-disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* Social Media Footer inside Drawer */
+.nav-drawer-footer {
+  margin-top: 3.6rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  opacity: 0;
+  transform: translate3d(2rem, 0, 0);
+  transition: opacity 0.35s ease, transform 0.4s ease;
+}
+
+.nav-drawer-overlay.is-open .nav-drawer-footer {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 420ms;
+}
+
+.nav-drawer-social-title {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 1.4rem;
+}
+
+.nav-drawer-socials {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-drawer-social-link {
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.nav-drawer-social-link:hover {
+  border-color: #c8b296;
+  color: #151717;
+  background-color: #c8b296;
+  transform: translateY(-2px);
+}
+
+.nav-drawer-social-link svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer-overlay,
+  .nav-drawer-panel,
+  .nav-drawer-item,
+  .nav-drawer-footer,
+  .nav-drawer-submenu {
+    transition: none !important;
+  }
+}
