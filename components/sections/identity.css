@@ -2,13 +2,13 @@
   position: relative;
   background-color: #ffffff;
   color: #151717;
-  padding: 10rem 0 11rem;
+  padding: 10rem 0 0;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
   .identity-section {
-    padding: 14rem 0 15rem;
+    padding: 14rem 0 0;
   }
 }
 
@@ -46,13 +46,7 @@
   justify-content: center;
   width: 100%;
   max-width: 144rem;
-  margin: 0 auto 5rem;
-}
-
-@media (min-width: 768px) {
-  .identity-chevrons {
-    margin-bottom: 6.4rem;
-  }
+  margin: 0 auto;
 }
 
 .identity-reveal {
@@ -76,10 +70,10 @@
   background-color: #0e1010;
   clip-path: polygon(0% 0%, 58% 0%, 100% 50%, 58% 100%, 0% 100%, 42% 50%);
   opacity: 0;
-  transform: translate3d(-2.4rem, 0, 0);
+  transform: translate3d(-4.5rem, 0, 0) scale(0.94);
   will-change: transform, opacity;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .identity-chevron-card::after {

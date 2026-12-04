@@ -1,0 +1,373 @@
+.interior-shanta-section {
+  position: relative;
+  width: 100%;
+  min-height: 82vh;
+  background-color: #151717;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .interior-shanta-section {
+    min-height: 88vh;
+  }
+}
+
+.interior-shanta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.interior-shanta-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: clip-path, transform;
+}
+
+.interior-shanta-slide.is-under {
+  z-index: 1;
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+  filter: brightness(0.85);
+}
+
+.interior-shanta-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1);
+}
+
+.interior-shanta-slide.is-entering-next {
+  clip-path: inset(100% 0 0 0);
+  animation: shantaBgUp 1.15s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+.interior-shanta-slide.is-entering-prev {
+  clip-path: inset(0 0 100% 0);
+  animation: shantaBgDown 1.15s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+@keyframes shantaBgUp {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+  }
+}
+
+@keyframes shantaBgDown {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes shantaZoomOut {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.interior-shanta-slide.is-active img {
+  animation: shantaZoomOut 4s ease-out both;
+}
+
+@keyframes shantaWipeNext {
+  0% {
+    clip-path: inset(0 0 0 100%);
+    transform: scale(1.08);
+  }
+  100% {
+    clip-path: inset(0 0 0 0%);
+    transform: scale(1);
+  }
+}
+
+@keyframes shantaWipePrev {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    transform: scale(1.08);
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes shantaTextRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 2.2rem, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.interior-shanta-text-anim {
+  animation: shantaTextRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.interior-shanta-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.interior-shanta-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 17, 17, 0.14) 0%,
+    rgba(15, 17, 17, 0.45) 55%,
+    rgba(15, 17, 17, 0.76) 100%
+  );
+  pointer-events: none;
+}
+
+.interior-shanta-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6rem 0;
+}
+
+@media (min-width: 768px) {
+  .interior-shanta-inner {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 8rem 0;
+  }
+}
+
+.interior-shanta-left {
+  width: 100%;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+  .interior-shanta-left {
+    width: 48rem;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    align-self: center;
+  }
+}
+
+.interior-shanta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.3rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-primary);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 2.2rem;
+}
+
+.interior-shanta-text-slot {
+  height: 16rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-bottom: 2.8rem;
+  width: 100%;
+}
+
+.interior-shanta-subcat {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c8b296;
+  margin-bottom: 0.9rem;
+}
+
+.interior-shanta-title {
+  font-family: var(--font-secondary);
+  font-style: italic;
+  font-size: clamp(3.4rem, 4vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.interior-shanta-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  margin-bottom: 3.6rem;
+  transition: opacity 0.25s ease;
+}
+
+.interior-shanta-view-btn:hover {
+  opacity: 0.78;
+}
+
+.interior-shanta-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+}
+
+.interior-shanta-arrows {
+  display: flex;
+  align-items: center;
+  gap: 3.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.interior-shanta-arrow-btn {
+  background: transparent;
+  border: 0;
+  padding: 0.4rem 0;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.interior-shanta-arrow-btn:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.interior-shanta-arrow-btn svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.interior-shanta-dashes {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.interior-shanta-dash {
+  width: 1.6rem;
+  height: 2px;
+  border: 0;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease;
+}
+
+.interior-shanta-dash.is-active {
+  width: 3.6rem;
+  background-color: #ffffff;
+}
+
+/* Bottom-right inset preview card */
+.interior-shanta-preview {
+  position: relative;
+  width: 24rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2.4rem 5.4rem rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  background-color: #151717;
+  padding: 0;
+  align-self: flex-end;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .interior-shanta-preview {
+    width: 32rem;
+  }
+}
+
+.interior-shanta-preview:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.interior-shanta-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 0;
+  will-change: clip-path, transform;
+}
+
+.interior-shanta-preview img.is-under {
+  opacity: 1;
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.interior-shanta-preview img.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.interior-shanta-preview img.is-entering-next {
+  clip-path: inset(0 100% 0 0);
+  animation: shantaWipePrev 1.15s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+.interior-shanta-preview img.is-entering-prev {
+  clip-path: inset(0 0 0 100%);
+  animation: shantaWipeNext 1.15s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-shanta-slide,
+  .interior-shanta-preview img {
+    transition: none;
+  }
+}

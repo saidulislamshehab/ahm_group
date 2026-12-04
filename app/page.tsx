@@ -8,8 +8,10 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { BuildingDevelopmentShowcase } from "@/components/sections/BuildingDevelopmentShowcase";
 import { InteriorDesignShowcase } from "@/components/sections/InteriorDesignShowcase";
 import { IdentitySection } from "@/components/sections/IdentitySection";
+import { LandmarkStatementSection } from "@/components/sections/LandmarkStatementSection";
 import { StepsSection } from "@/components/sections/StepsSection";
 import { ClientReviewsSection } from "@/components/sections/ClientReviewsSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { FindPropertiesModal } from "@/components/modals/FindPropertiesModal";
 
 export default function Home() {
@@ -27,8 +29,10 @@ export default function Home() {
         <BuildingDevelopmentShowcase />
         <InteriorDesignShowcase />
         <IdentitySection />
+        <LandmarkStatementSection />
         <StepsSection onOpenModal={() => setIsModalOpen(true)} />
         <ClientReviewsSection />
+        <ServicesSection onOpenModal={() => setIsModalOpen(true)} />
       </main>
       <Footer />
       <FindPropertiesModal

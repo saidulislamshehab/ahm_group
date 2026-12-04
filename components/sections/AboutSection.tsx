@@ -30,6 +30,7 @@ export function AboutSection() {
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
   const floatingCardRef = useRef<HTMLDivElement>(null);
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const showcaseSlidesRef = useRef<HTMLDivElement>(null);
   const marqueeTrackBackRef = useRef<HTMLDivElement>(null);
   const marqueeTrackFrontRef = useRef<HTMLDivElement>(null);
@@ -72,6 +73,9 @@ export function AboutSection() {
       let marqueeOffset = 0;
       let lastScrollY = window.scrollY;
       let smoothScrollDelta = 0;
+      let smoothProgress = 0;
+      let smoothHeadingCentered = 0;
+      let hasInitProgress = false;
       let lastTime = performance.now();
 
       const animate = (now: number) => {
@@ -80,37 +84,62 @@ export function AboutSection() {
 
         const rect = root.getBoundingClientRect();
         const vh = window.innerHeight || 900;
-        const inView = rect.bottom > -100 && rect.top < vh + 100;
+        const inView = rect.bottom > -150 && rect.top < vh + 150;
 
         if (inView) {
-          const progress = (vh - rect.top) / (vh + rect.height);
-          const centered = (progress - 0.5) * 2;
-          const zoomCurve = Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI);
+          const targetProgress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+          if (!hasInitProgress) {
+            smoothProgress = targetProgress;
+          } else {
+            smoothProgress += (targetProgress - smoothProgress) * 0.08;
+          }
+
+          const centered = (smoothProgress - 0.5) * 2;
+          const zoomCurve = Math.sin(smoothProgress * Math.PI);
 
           if (headingRef.current) {
             const hRect = headingRef.current.getBoundingClientRect();
             const hProgress = Math.max(0, Math.min(1, (vh - hRect.top) / (vh + hRect.height)));
-            const hCentered = (hProgress - 0.5) * 2;
+            const targetHCentered = (hProgress - 0.5) * 2;
+            if (!hasInitProgress) {
+              smoothHeadingCentered = targetHCentered;
+            } else {
+              smoothHeadingCentered += (targetHCentered - smoothHeadingCentered) * 0.08;
+            }
 
             if (line1Ref.current) {
               line1Ref.current.style.opacity = "1";
-              line1Ref.current.style.transform = `translate3d(${(-hCentered * 42).toFixed(2)}px, 0, 0)`;
+              line1Ref.current.style.transform = `translate3d(${(-smoothHeadingCentered * 42).toFixed(2)}px, 0, 0)`;
             }
             if (line2Ref.current) {
               line2Ref.current.style.opacity = "1";
-              line2Ref.current.style.transform = `translate3d(${(hCentered * 42).toFixed(2)}px, 0, 0)`;
+              line2Ref.current.style.transform = `translate3d(${(smoothHeadingCentered * 42).toFixed(2)}px, 0, 0)`;
             }
           }
 
+          hasInitProgress = true;
+
           if (floatingCardRef.current) {
-            const cardY = window.innerWidth >= 768 ? -centered * 32 : -centered * 14;
-            const cardScale = 1 + zoomCurve * 0.05;
-            floatingCardRef.current.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0) scale(${cardScale.toFixed(4)})`;
+            const cardY = window.innerWidth >= 768 ? -centered * 80 : -centered * 32;
+            const cardImg = floatingCardRef.current.querySelector("img");
+            floatingCardRef.current.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0)`;
+            if (cardImg) {
+              const cardImgY = centered * 22;
+              const cardImgScale = 1.08 + zoomCurve * 0.06;
+              cardImg.style.transform = `translate3d(0, ${cardImgY.toFixed(2)}px, 0) scale(${cardImgScale.toFixed(4)})`;
+            }
+          }
+
+          if (showcaseRef.current) {
+            const expand = Math.max(0, Math.min(1, (smoothProgress - 0.08) / 0.36));
+            const insetX = (1 - expand) * 14;
+            const insetY = (1 - expand) * 6;
+            showcaseRef.current.style.clipPath = `inset(${insetY.toFixed(2)}% ${insetX.toFixed(2)}% ${insetY.toFixed(2)}% ${insetX.toFixed(2)}%)`;
           }
 
           if (showcaseSlidesRef.current) {
-            const imgShift = (-centered * 22).toFixed(2);
-            const imgScale = (1.03 + zoomCurve * 0.06).toFixed(4);
+            const imgShift = (centered * 48).toFixed(2);
+            const imgScale = (1.1 + zoomCurve * 0.08).toFixed(4);
             showcaseSlidesRef.current.style.transform = `translate3d(0, ${imgShift}px, 0) scale(${imgScale})`;
           }
         }
@@ -219,7 +248,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="about-showcase">
+            <div ref={showcaseRef} className="about-showcase">
               <div ref={showcaseSlidesRef} className="about-showcase-slides">
                 {SLIDES.map((slide, idx) => (
                   <div

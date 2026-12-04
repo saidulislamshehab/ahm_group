@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import "./interior-shanta.css";
 
 export interface InteriorSlide {
   id: string;
@@ -13,57 +14,57 @@ export interface InteriorSlide {
 const INTERIOR_SLIDES: InteriorSlide[] = [
   {
     id: "interior-01",
-    title: "Spaces that connect",
-    perspective: "Architectural Perspective",
+    title: "The Atrium Lounge",
+    perspective: "Honed Marble & Living Wall",
     src: "/assets/interior-design/interior-01.webp",
     alt: "Open living area with sculptural sofa, warm wood slats, marble flooring, and vertical garden",
   },
   {
     id: "interior-02",
-    title: "Room to gather",
-    perspective: "Architectural Perspective",
+    title: "Daylight Pavilion",
+    perspective: "Open-Plan Kitchen & Dining",
     src: "/assets/interior-design/interior-02.webp",
     alt: "Integrated kitchen, dining table, and living lounge filled with natural daylight",
   },
   {
     id: "interior-03",
-    title: "Time to linger",
-    perspective: "Architectural Perspective",
+    title: "Fluted Timber Suite",
+    perspective: "Bespoke Oak & Bar Alcove",
     src: "/assets/interior-design/interior-03.webp",
     alt: "Living lounge with fluted timber paneling and bespoke bar alcove",
   },
   {
     id: "interior-04",
-    title: "Details that bring closer",
-    perspective: "Architectural Perspective",
+    title: "Travertine Salon",
+    perspective: "Sculpted Stone & Soft Linen",
     src: "/assets/interior-design/interior-04.webp",
     alt: "Dark stone dining table overlooking an integrated open-plan living room",
   },
   {
     id: "interior-05",
-    title: "Textures for everyday living",
-    perspective: "Architectural Perspective",
+    title: "Obsidian Gallery",
+    perspective: "Veined Nero Marquina Stone",
     src: "/assets/interior-design/interior-05.webp",
     alt: "Warm upholstered seating paired with dramatic veined stone kitchen surfaces",
   },
   {
     id: "interior-06",
-    title: "Light as part of the plan",
-    perspective: "Architectural Perspective",
+    title: "Terrace Threshold",
+    perspective: "Indoor-Outdoor Timber Deck",
     src: "/assets/interior-design/interior-06.webp",
     alt: "Timber and stone kitchen opening directly onto a sunlit landscaped terrace",
   },
   {
     id: "interior-07",
-    title: "From kitchen to open sky",
-    perspective: "Architectural Perspective",
+    title: "Garden Kitchen",
+    perspective: "Charcoal Millwork & Greenery",
     src: "/assets/interior-design/interior-07.webp",
     alt: "Charcoal-toned architectural kitchen and dining island framing outdoor greenery",
   },
   {
     id: "interior-08",
-    title: "Golden light between rooms",
-    perspective: "Architectural Perspective",
+    title: "Golden Courtyard",
+    perspective: "Glass-Walled Afternoon Suite",
     src: "/assets/interior-design/interior-08.webp",
     alt: "Glass courtyard gallery between suite and kitchen bathed in golden afternoon light",
   },
@@ -75,266 +76,129 @@ export function InteriorDesignShowcase() {
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const activeIndexRef = useRef(0);
-  const manualLockUntilRef = useRef(0);
-  const dragRef = useRef<{ active: boolean; lockedAxis: "x" | "y" | null; startX: number; startY: number; dx: number }>({
-    active: false,
-    lockedAxis: null,
-    startX: 0,
-    startY: 0,
-    dx: 0,
-  });
   const lastFullViewBtnRef = useRef<HTMLButtonElement>(null);
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
 
-  const commitSlide = useCallback((nextIdx: number) => {
-    const clamped = Math.max(0, Math.min(total - 1, nextIdx));
-    if (clamped === activeIndexRef.current) return;
-    setDirection(clamped > activeIndexRef.current ? "next" : "prev");
-    setPrevIndex(activeIndexRef.current);
-    activeIndexRef.current = clamped;
-    setActiveIndex(clamped);
-  }, [total]);
-
-  const scrollToSlide = useCallback(
-    (targetIdx: number) => {
-      const clamped = Math.max(0, Math.min(total - 1, targetIdx));
-      commitSlide(clamped);
-
-      const section = sectionRef.current;
-      if (!section) return;
-
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReducedMotion) return;
-
-      const maxScroll = section.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
-
-      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-      const targetScroll = sectionTop + ((clamped + 0.45) / total) * maxScroll;
-
-      manualLockUntilRef.current = performance.now() + 750;
-      window.scrollTo({ top: targetScroll, behavior: "smooth" });
+  const goToSlide = useCallback(
+    (nextIdx: number, dir?: "next" | "prev") => {
+      const normalized = ((nextIdx % total) + total) % total;
+      const current = activeIndexRef.current;
+      if (current === normalized) return;
+      activeIndexRef.current = normalized;
+      setPrevIndex(current);
+      setDirection(dir ?? (normalized > current ? "next" : "prev"));
+      setActiveIndex(normalized);
     },
-    [commitSlide, total]
+    [total]
   );
 
-  // Scroll-driven progression synchronized with sticky section
+  // Auto-advance one by one every 3 seconds
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isHovered || lightboxOpen) return;
 
-    let rafId = 0;
+    const timer = window.setInterval(() => {
+      goToSlide(activeIndex + 1, "next");
+    }, 4000);
 
-    const updateFromScroll = () => {
-      rafId = 0;
-      if (performance.now() < manualLockUntilRef.current) return;
+    return () => window.clearInterval(timer);
+  }, [isHovered, lightboxOpen, activeIndex, goToSlide]);
 
-      const maxScroll = section.offsetHeight - window.innerHeight;
-      if (maxScroll <= 0) return;
-
-      const rect = section.getBoundingClientRect();
-      const scrolled = Math.max(0, Math.min(maxScroll, -rect.top));
-      const progress = scrolled / maxScroll;
-      const targetIdx = Math.min(total - 1, Math.floor(progress * total));
-
-      if (targetIdx !== activeIndexRef.current) {
-        commitSlide(targetIdx);
-      }
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = requestAnimationFrame(updateFromScroll);
-      }
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [commitSlide, total]);
-
-  // Lightbox keyboard & scroll lock
   useEffect(() => {
     if (!lightboxOpen) return;
+    lightboxCloseRef.current?.focus({ preventScroll: true });
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setLightboxOpen(false);
         lastFullViewBtnRef.current?.focus({ preventScroll: true });
-      } else if (e.key === "ArrowRight" && activeIndexRef.current < total - 1) {
-        scrollToSlide(activeIndexRef.current + 1);
-      } else if (e.key === "ArrowLeft" && activeIndexRef.current > 0) {
-        scrollToSlide(activeIndexRef.current - 1);
+      } else if (e.key === "ArrowRight") {
+        goToSlide(activeIndex + 1);
+      } else if (e.key === "ArrowLeft") {
+        goToSlide(activeIndex - 1);
       }
     };
-    document.documentElement.style.overflow = "hidden";
+
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
-    lightboxCloseRef.current?.focus({ preventScroll: true });
 
     return () => {
-      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxOpen, scrollToSlide, total]);
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("button")) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    dragRef.current = {
-      active: true,
-      lockedAxis: null,
-      startX: e.clientX,
-      startY: e.clientY,
-      dx: 0,
-    };
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const st = dragRef.current;
-    if (!st.active) return;
-    const dx = e.clientX - st.startX;
-    const dy = e.clientY - st.startY;
-    if (!st.lockedAxis) {
-      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
-        st.lockedAxis = "x";
-        e.currentTarget.setPointerCapture(e.pointerId);
-      } else if (Math.abs(dy) > 6) {
-        st.active = false;
-        st.lockedAxis = "y";
-        return;
-      }
-    }
-    if (st.lockedAxis === "x") st.dx = dx;
-  };
-
-  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    const st = dragRef.current;
-    if (!st.active) return;
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-    const dx = st.dx;
-    st.active = false;
-    st.lockedAxis = null;
-    st.dx = 0;
-
-    if (dx < -45 && activeIndex < total - 1) {
-      scrollToSlide(activeIndex + 1);
-    } else if (dx > 45 && activeIndex > 0) {
-      scrollToSlide(activeIndex - 1);
-    }
-  };
+  }, [activeIndex, goToSlide, lightboxOpen]);
 
   const activeSlide = INTERIOR_SLIDES[activeIndex];
-  const formatNum = (n: number) => String(n + 1).padStart(2, "0");
+  const nextIndex = (activeIndex + 1) % total;
 
   return (
     <section
-      ref={sectionRef}
       id="interior-design-section"
-      className="showcase-section interior-scroll-section"
+      className="interior-shanta-section"
       aria-labelledby="interior-showcase-heading"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="interior-sticky-stage">
-        <div className="container">
-          <div className="interior-heading-bar">
-            <span>03 / INTERIORS</span>
-            <span>CRAFTED LIVING &middot; CURATED SPACES</span>
-          </div>
+      <div className="interior-shanta-bg" aria-hidden="true">
+        {INTERIOR_SLIDES.map((slide, idx) => {
+          const isActive = idx === activeIndex;
+          const isUnder = idx === prevIndex && prevIndex !== activeIndex;
+          const enterClass =
+            isActive && prevIndex !== null
+              ? direction === "next"
+                ? " is-entering-next"
+                : " is-entering-prev"
+              : "";
+          return (
+            <div
+              key={slide.id}
+              className={`interior-shanta-slide${isActive ? " is-active" : ""}${isUnder ? " is-under" : ""}${enterClass}`}
+            >
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div className="interior-shanta-scrim" aria-hidden="true" />
 
-          <div
-            className="interior-stage-viewport"
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Interior design showcase"
-          >
-            {INTERIOR_SLIDES.map((slide, idx) => {
-              const isActive = idx === activeIndex;
-              const isUnder = idx === prevIndex && prevIndex !== activeIndex;
-              const animClass = isActive && prevIndex !== null
-                ? direction === "next"
-                  ? " is-entering-next"
-                  : " is-entering-prev"
-                : "";
-
-              return (
-                <div
-                  key={slide.id}
-                  className={`interior-layer${isActive ? " is-active" : ""}${isUnder ? " is-under" : ""}${animClass}`}
-                >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    draggable={false}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                  />
-                </div>
-              );
-            })}
+      <div className="container" style={{ display: "flex", width: "100%" }}>
+        <div className="interior-shanta-inner">
+          <div className="interior-shanta-left">
+            <span className="interior-shanta-eyebrow">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} &middot; INTERIORS
+            </span>
+            <div className="interior-shanta-text-slot">
+              <div key={activeSlide.id} className="interior-shanta-text-anim">
+                <span className="interior-shanta-subcat">{activeSlide.perspective}</span>
+                <h2 id="interior-showcase-heading" className="interior-shanta-title">
+                  {activeSlide.title}
+                </h2>
+              </div>
+            </div>
 
             <button
               ref={lastFullViewBtnRef}
               type="button"
-              className="panoramic-fullview-btn"
+              className="interior-shanta-view-btn"
               onClick={() => setLightboxOpen(true)}
-              aria-label={`View full image: ${activeSlide.title}`}
             >
-              <span>Full Image</span>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M9 7h8v8" />
-              </svg>
+              <span className="interior-shanta-dot" aria-hidden="true" />
+              <span>View Project</span>
             </button>
-          </div>
 
-          <div className="showcase-footer-bar">
-            <div className="showcase-caption-col">
-              <h2 key={activeSlide.id} id="interior-showcase-heading" className="interior-slide-title">
-                {activeSlide.title}
-              </h2>
-              <div className="showcase-meta-row">
-                <span className="showcase-counter" data-interior-counter>
-                  {formatNum(activeIndex)} / {String(total).padStart(2, "0")}
-                </span>
-                <span>{activeSlide.perspective}</span>
-              </div>
-              <div className="showcase-progress-tracks" role="group" aria-label="Select interior image">
-                {INTERIOR_SLIDES.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    className={`showcase-progress-btn${idx === activeIndex ? " is-active" : idx < activeIndex ? " is-past" : ""}`}
-                    aria-label={`Show ${slide.title}`}
-                    aria-pressed={idx === activeIndex}
-                    onClick={() => scrollToSlide(idx)}
-                  />
-                ))}
-              </div>
-              <p className="showcase-hint">SCROLL OR USE ARROWS TO DISCOVER THE NEXT SPACE</p>
-            </div>
-
-            <div className="showcase-arrow-group">
+            <div className="interior-shanta-arrows">
               <button
                 type="button"
-                className="showcase-square-btn"
-                onClick={() => scrollToSlide(activeIndex - 1)}
-                disabled={activeIndex === 0}
+                className="interior-shanta-arrow-btn"
+                onClick={() => goToSlide(activeIndex - 1, "prev")}
                 aria-label="Previous interior image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -343,9 +207,8 @@ export function InteriorDesignShowcase() {
               </button>
               <button
                 type="button"
-                className="showcase-square-btn"
-                onClick={() => scrollToSlide(activeIndex + 1)}
-                disabled={activeIndex === total - 1}
+                className="interior-shanta-arrow-btn"
+                onClick={() => goToSlide(activeIndex + 1, "next")}
                 aria-label="Next interior image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -353,7 +216,49 @@ export function InteriorDesignShowcase() {
                 </svg>
               </button>
             </div>
+
+            <div className="interior-shanta-dashes" role="group" aria-label="Select interior image">
+              {INTERIOR_SLIDES.map((slide, idx) => (
+                <button
+                  key={slide.id}
+                  type="button"
+                  className={`interior-shanta-dash${idx === activeIndex ? " is-active" : ""}`}
+                  aria-label={`Show ${slide.title}`}
+                  aria-pressed={idx === activeIndex}
+                  onClick={() => goToSlide(idx)}
+                />
+              ))}
+            </div>
           </div>
+
+          <button
+            type="button"
+            className="interior-shanta-preview"
+            onClick={() => goToSlide(nextIndex, "next")}
+            aria-label={`Next: ${INTERIOR_SLIDES[nextIndex].title}`}
+          >
+            {INTERIOR_SLIDES.map((slide, idx) => {
+              const prevNextIdx = prevIndex !== null ? (prevIndex + 1) % total : null;
+              const isActive = idx === nextIndex;
+              const isUnder = idx === prevNextIdx && prevNextIdx !== nextIndex;
+              const enterClass =
+                isActive && prevIndex !== null
+                  ? direction === "next"
+                    ? " is-entering-next"
+                    : " is-entering-prev"
+                  : "";
+              return (
+                <img
+                  key={slide.id}
+                  src={slide.src}
+                  alt={slide.alt}
+                  loading="eager"
+                  decoding="async"
+                  className={`${isActive ? "is-active" : ""}${isUnder ? " is-under" : ""}${enterClass}`.trim() || undefined}
+                />
+              );
+            })}
+          </button>
         </div>
       </div>
 
@@ -397,8 +302,7 @@ export function InteriorDesignShowcase() {
             <div className="showcase-lightbox-nav">
               <button
                 type="button"
-                onClick={() => scrollToSlide(activeIndex - 1)}
-                disabled={activeIndex === 0}
+                onClick={() => goToSlide(activeIndex - 1)}
                 aria-label="Previous interior image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -407,8 +311,7 @@ export function InteriorDesignShowcase() {
               </button>
               <button
                 type="button"
-                onClick={() => scrollToSlide(activeIndex + 1)}
-                disabled={activeIndex === total - 1}
+                onClick={() => goToSlide(activeIndex + 1)}
                 aria-label="Next interior image"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
