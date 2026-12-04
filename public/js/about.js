@@ -130,8 +130,14 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
+  const startAbout = () => {
     const aboutRoot = document.getElementById("about-section");
     initAboutSection(aboutRoot);
-  });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startAbout);
+  } else {
+    startAbout();
+  }
 })();
