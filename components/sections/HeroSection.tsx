@@ -169,12 +169,30 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
       rafId = requestAnimationFrame(tick);
     }
 
-    const timerId = window.setTimeout(() => {
+    let timerId = 0;
+    let fallbackTimerId = 0;
+    let started = false;
+
+    const startHeroAnimation = () => {
+      if (started) return;
+      started = true;
+      window.clearTimeout(timerId);
+      window.clearTimeout(fallbackTimerId);
       rafId = requestAnimationFrame(tick);
-    }, 200);
+    };
+
+    const isIntroPlaying = document.documentElement.dataset.ahmIntro === "playing";
+    if (isIntroPlaying) {
+      window.addEventListener("ahm:intro-complete", startHeroAnimation, { once: true });
+      fallbackTimerId = window.setTimeout(startHeroAnimation, 3000);
+    } else {
+      timerId = window.setTimeout(startHeroAnimation, 200);
+    }
 
     return () => {
+      window.removeEventListener("ahm:intro-complete", startHeroAnimation);
       window.clearTimeout(timerId);
+      window.clearTimeout(fallbackTimerId);
       cancelAnimationFrame(rafId);
     };
   }, []);

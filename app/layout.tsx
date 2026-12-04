@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Montserrat, Plus_Jakarta_Sans } from "next/font/goog
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { FloatingActions } from "@/components/ui/FloatingActions";
+import { IntroAnimation } from "@/components/ui/IntroAnimation";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <IntroAnimation />
           <SmoothScroll />
           {children}
           <FloatingActions />
