@@ -15,65 +15,79 @@ export interface BuildingProject {
 
 const BUILDING_PROJECTS: BuildingProject[] = [
   {
+    id: "winter-berry",
+    headline: "Experience Royal Grandeur",
+    name: "A.H.M. Winter Berry",
+    category: "Residential",
+    series: "Sapphire Series",
+    location: "Dhanmondi",
+    src: "/assets/building-development/portrait-01.jpg",
+    alt: "A.H.M. Winter Berry residential architectural facade",
+  },
+  {
     id: "prottasha",
     headline: "Woven in Light & Living Green",
     name: "A.H.M. Prottasha",
     category: "Residential",
     series: "Signature Series",
     location: "Dhanmondi",
-    src: "/assets/building-development/building-01.jpg",
-    alt: "A.H.M. Prottasha double-height architectural facade wrapped in greenery",
+    src: "/assets/building-development/portrait-02.jpg",
+    alt: "A.H.M. Prottasha vertical architectural tower",
   },
   {
-    id: "aurelia",
-    headline: "Living in Quiet Architectural Rhythm",
-    name: "A.H.M. Aurelia",
-    category: "Residential",
-    series: "Sapphire Series",
-    location: "Gulshan",
-    src: "/assets/building-development/building-02.jpg",
-    alt: "A.H.M. Aurelia modern residential building bathed in warm evening light",
-  },
-  {
-    id: "meridian",
-    headline: "A Breath Beyond the City Bustle",
-    name: "A.H.M. Meridian Heights",
-    category: "Commercial",
-    series: "Skyline Series",
-    location: "Banani",
-    src: "/assets/building-development/building-03.jpg",
-    alt: "A.H.M. Meridian Heights elevated architectural terrace and skyline view",
-  },
-  {
-    id: "crestwood",
-    headline: "Elegance Flows Effortlessly",
-    name: "A.H.M. Crestwood",
-    category: "Residential",
-    series: "Condominium",
-    location: "Baridhara",
-    src: "/assets/building-development/building-04.jpg",
-    alt: "A.H.M. Crestwood contemporary glass and stone courtyard residence",
-  },
-  {
-    id: "sanctuary",
-    headline: "Experience Royal Grandeur",
+    id: "legacy-plaza",
+    headline: "The Next Big Commercial Landmark",
     name: "A.H.M. Legacy Plaza",
     category: "Commercial",
     series: "Landmark Series",
-    location: "Motijheel",
-    src: "/assets/building-development/building-05.jpg",
-    alt: "A.H.M. Legacy Plaza modern architectural development",
+    location: "Banasree",
+    src: "/assets/building-development/portrait-03.jpg",
+    alt: "A.H.M. Legacy Plaza commercial architectural exterior",
+  },
+  {
+    id: "cityscape-heights",
+    headline: "Crafted Above the Skyline",
+    name: "A.H.M. Cityscape Heights",
+    category: "Commercial",
+    series: "Skyline Series",
+    location: "Kakrail",
+    src: "/assets/building-development/portrait-04.jpg",
+    alt: "A.H.M. Cityscape Heights modern glass tower",
+  },
+  {
+    id: "mh-heights",
+    headline: "Elevated Urban Presence",
+    name: "A.H.M. MH Heights",
+    category: "Commercial",
+    series: "Sapphire Series",
+    location: "Mohammadpur",
+    src: "/assets/building-development/portrait-05.jpg",
+    alt: "A.H.M. MH Heights contemporary commercial architecture",
+  },
+  {
+    id: "meridian-tower",
+    headline: "Precision in Every Elevation",
+    name: "A.H.M. Meridian Tower",
+    category: "Commercial",
+    series: "Signature Series",
+    location: "Tejgaon",
+    src: "/assets/building-development/portrait-06.jpg",
+    alt: "A.H.M. Meridian Tower architectural render",
   },
 ];
 
-const SLIDE_TRANSITION = "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
+const TRACK_TRANSITION = "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)";
 
 export function BuildingDevelopmentShowcase() {
   const total = BUILDING_PROJECTS.length;
+  // Prepend 1 clone for backward loop and append 4 clones so upcoming previews stay filled
   const extendedSlides = [
     BUILDING_PROJECTS[total - 1],
     ...BUILDING_PROJECTS,
     BUILDING_PROJECTS[0],
+    BUILDING_PROJECTS[1],
+    BUILDING_PROJECTS[2],
+    BUILDING_PROJECTS[3],
   ];
 
   const [trackIndex, setTrackIndex] = useState(1);
@@ -81,8 +95,14 @@ export function BuildingDevelopmentShowcase() {
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isTabHidden, setIsTabHidden] = useState(false);
+  const [autoplayResetKey, setAutoplayResetKey] = useState(0);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const isAnimatingRef = useRef(false);
   const dragStateRef = useRef<{
     active: boolean;
     lockedAxis: "x" | "y" | null;
@@ -90,7 +110,6 @@ export function BuildingDevelopmentShowcase() {
     startY: number;
     dx: number;
   }>({ active: false, lockedAxis: null, startX: 0, startY: 0, dx: 0 });
-  const isAnimatingRef = useRef(false);
   const lastFullViewBtnRef = useRef<HTMLButtonElement>(null);
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
 
@@ -113,20 +132,23 @@ export function BuildingDevelopmentShowcase() {
     goToTrackIndex(trackIndex - 1);
   }, [goToTrackIndex, trackIndex]);
 
-  const handleJump = useCallback(
-    (targetIdx: number) => {
-      if (isAnimatingRef.current) return;
-      goToTrackIndex(targetIdx + 1);
-    },
-    [goToTrackIndex]
-  );
+  const handleManualNext = useCallback(() => {
+    setAutoplayResetKey((k) => k + 1);
+    handleNext();
+  }, [handleNext]);
 
-  const handleTransitionEnd = () => {
+  const handleManualPrev = useCallback(() => {
+    setAutoplayResetKey((k) => k + 1);
+    handlePrev();
+  }, [handlePrev]);
+
+  const handleTrackTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || e.propertyName !== "transform") return;
     isAnimatingRef.current = false;
     if (trackIndex === 0) {
       setWithTransition(false);
       setTrackIndex(total);
-    } else if (trackIndex === total + 1) {
+    } else if (trackIndex >= total + 1) {
       setWithTransition(false);
       setTrackIndex(1);
     }
@@ -140,6 +162,46 @@ export function BuildingDevelopmentShowcase() {
       return () => cancelAnimationFrame(id);
     }
   }, [withTransition]);
+
+  // Pause autoplay when section is outside viewport or tab is hidden
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsInView(entry.isIntersecting);
+        });
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(section);
+
+    const onVisibilityChange = () => {
+      setIsTabHidden(document.hidden);
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
+
+  // Automatic 5-second carousel progression (pauses on hover, drag, lightbox, offscreen, reduced motion)
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !isInView || isHovered || isDragging || lightboxOpen || isTabHidden) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      handleNext();
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [isInView, isHovered, isDragging, lightboxOpen, isTabHidden, autoplayResetKey, handleNext]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -213,31 +275,29 @@ export function BuildingDevelopmentShowcase() {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
 
-    const width = viewportRef.current?.offsetWidth || 1000;
-    const threshold = Math.min(80, width * 0.14);
     const dx = st.dx;
-
     st.active = false;
     st.lockedAxis = null;
     st.dx = 0;
     setIsDragging(false);
     setDragOffset(0);
 
-    if (dx < -threshold) {
+    if (dx < -45) {
+      setAutoplayResetKey((k) => k + 1);
       goToTrackIndex(trackIndex + 1);
-    } else if (dx > threshold) {
+    } else if (dx > 45) {
+      setAutoplayResetKey((k) => k + 1);
       goToTrackIndex(trackIndex - 1);
     } else {
       setWithTransition(true);
     }
   };
 
-  const formatNum = (n: number) => String(n + 1).padStart(2, "0");
-
   return (
     <section
+      ref={sectionRef}
       id="building-development-section"
-      className="showcase-section"
+      className="showcase-section building-showcase"
       aria-labelledby="building-showcase-heading"
     >
       <div className="container">
@@ -246,98 +306,23 @@ export function BuildingDevelopmentShowcase() {
           <span>SIGNATURE ARCHITECTURE &middot; A.H.M. GROUP</span>
         </div>
 
-        <div key={activeProject.id} className="building-header-grid">
-          <h2 id="building-showcase-heading" className="building-headline">
-            {activeProject.headline}
-          </h2>
-          <div className="building-meta-block">
-            <h3 className="building-project-name">{activeProject.name}</h3>
-            <p className="building-project-details">
-              {activeProject.category} &bull; {activeProject.series} &bull; {activeProject.location}
-            </p>
-          </div>
-        </div>
-
-        <div className="panoramic-carousel">
-          <div
-            ref={viewportRef}
-            className={`panoramic-viewport${isDragging ? " is-dragging" : ""}`}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Building development projects"
-          >
-            <div
-              className="panoramic-track"
-              onTransitionEnd={handleTransitionEnd}
-              style={{
-                transform: `translate3d(calc(${-trackIndex * 100}% + ${dragOffset}px), 0, 0)`,
-                transition: withTransition ? SLIDE_TRANSITION : "none",
-              }}
-            >
-              {extendedSlides.map((project, idx) => (
-                <div
-                  key={`${project.id}-${idx}`}
-                  className={`panoramic-slide${idx === trackIndex ? " is-current" : ""}`}
-                >
-                  <img
-                    src={project.src}
-                    alt={project.alt}
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              ))}
+        <div className="building-layout">
+          <div className="building-info-col">
+            <div key={activeProject.id} className="building-text-group">
+              <h2 id="building-showcase-heading" className="building-headline">
+                {activeProject.headline}
+              </h2>
+              <h3 className="building-project-name">{activeProject.name}</h3>
+              <p className="building-project-details">
+                {activeProject.category} &bull; {activeProject.series} &bull; {activeProject.location}
+              </p>
             </div>
 
-            <div className="panoramic-scrim" />
-
-            <button
-              ref={lastFullViewBtnRef}
-              type="button"
-              className="panoramic-fullview-btn"
-              onClick={() => setLightboxOpen(true)}
-              aria-label={`View full image of ${activeProject.name}`}
-            >
-              <span>Full Image</span>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M9 7h8v8" />
-              </svg>
-            </button>
-          </div>
-
-          <div className="showcase-footer-bar">
-            <div className="showcase-caption-col">
-              <div className="showcase-meta-row">
-                <span className="showcase-counter" data-building-counter>
-                  {formatNum(activeIndex)} / {String(total).padStart(2, "0")}
-                </span>
-                <span>{activeProject.name} &mdash; {activeProject.location}</span>
-              </div>
-              <div className="showcase-progress-tracks" role="group" aria-label="Select building project">
-                {BUILDING_PROJECTS.map((project, idx) => (
-                  <button
-                    key={project.id}
-                    type="button"
-                    className={`showcase-progress-btn${idx === activeIndex ? " is-active" : idx < activeIndex ? " is-past" : ""}`}
-                    aria-label={`Show ${project.name}`}
-                    aria-pressed={idx === activeIndex}
-                    onClick={() => handleJump(idx)}
-                  />
-                ))}
-              </div>
-              <p className="showcase-hint">DRAG OR USE ARROWS TO EXPLORE DEVELOPMENTS</p>
-            </div>
-
-            <div className="showcase-arrow-group">
+            <div className="building-controls">
               <button
                 type="button"
-                className="showcase-square-btn"
-                onClick={handlePrev}
+                className="building-circle-btn"
+                onClick={handleManualPrev}
                 aria-label="Previous building project"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -346,14 +331,86 @@ export function BuildingDevelopmentShowcase() {
               </button>
               <button
                 type="button"
-                className="showcase-square-btn"
-                onClick={handleNext}
+                className="building-circle-btn"
+                onClick={handleManualNext}
                 aria-label="Next building project"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0-6 6m6-6-6-6" />
                 </svg>
               </button>
+              <span className="building-counter" data-building-counter>
+                {String(activeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="expanding-carousel-col"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            <div
+              ref={viewportRef}
+              className={`expanding-viewport${isDragging ? " is-dragging" : ""}`}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Building development projects"
+            >
+              <div
+                className="expanding-track"
+                onTransitionEnd={handleTrackTransitionEnd}
+                style={{
+                  transform: `translate3d(calc(${-trackIndex} * var(--expanding-step) + ${dragOffset}px), 0, 0)`,
+                  transition: withTransition ? TRACK_TRANSITION : "none",
+                }}
+              >
+                {extendedSlides.map((project, idx) => {
+                  const isActive = idx === trackIndex;
+                  const isPast = idx < trackIndex;
+                  return (
+                    <div
+                      key={`${project.id}-${idx}`}
+                      className={`expanding-card${isActive ? " is-active" : ""}${isPast ? " is-past" : ""}${!withTransition ? " is-instant" : ""}`}
+                      onClick={() => {
+                        if (idx > trackIndex && !isAnimatingRef.current) {
+                          setAutoplayResetKey((k) => k + 1);
+                          goToTrackIndex(idx);
+                        }
+                      }}
+                    >
+                      <img
+                        src={project.src}
+                        alt={project.alt}
+                        draggable={false}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {isActive && (
+                        <button
+                          ref={lastFullViewBtnRef}
+                          type="button"
+                          className="expanding-card-fullbtn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setLightboxOpen(true);
+                          }}
+                          aria-label={`View full image of ${project.name}`}
+                        >
+                          <span>Full Image</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M9 7h8v8" />
+                          </svg>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
