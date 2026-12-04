@@ -144,17 +144,6 @@ export function IdentitySection() {
               </div>
             ))}
           </div>
-
-          <p className="identity-copy identity-reveal">
-            Crafted in light, proportion, and permanence.
-            <br />
-            You&rsquo;re not just choosing a place.{" "}
-            <span className="identity-copy-muted">
-              You&rsquo;re choosing
-              <br />
-              how you live. That&rsquo;s what we build.
-            </span>
-          </p>
         </div>
       </div>
     </section>

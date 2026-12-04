@@ -1,0 +1,54 @@
+.landmark-statement-section {
+  position: relative;
+  background-color: #ffffff;
+  color: #151717;
+  padding: 3rem 0 10rem;
+}
+
+@media (min-width: 768px) {
+  .landmark-statement-section {
+    padding: 4rem 0 12rem;
+  }
+}
+
+html.dark .landmark-statement-section {
+  background-color: #1e1f1f;
+  color: #f2f2f0;
+}
+
+.landmark-statement-inner {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.landmark-statement-heading {
+  font-family: var(--font-primary);
+  font-size: clamp(3.6rem, 5.4vw, 7.8rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 96rem;
+  margin: 0;
+  will-change: letter-spacing;
+}
+
+.landmark-statement-line {
+  display: block;
+}
+
+.landmark-statement-bold {
+  font-weight: 800;
+}
+
+.landmark-char {
+  display: inline;
+  opacity: 0.08;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landmark-char {
+    opacity: 1 !important;
+  }
+}
