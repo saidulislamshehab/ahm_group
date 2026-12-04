@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Footer Section — FIND Real Estate Inspired (Rebranded for A.H.M. GROUP)
+   ========================================================================== */
+
+.footer-wrapper {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  background-color: #151717;
+}
+
+.footer-content {
+  padding: 6rem 0 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "newsletter"
+    "links"
+    "logo"
+    "copyright";
+}
+
+@media (min-width: 768px) {
+  .footer-content {
+    grid-template-columns: 78.1rem 48.3rem;
+    grid-template-rows: repeat(3, auto);
+    justify-content: space-between;
+    grid-template-areas:
+      "newsletter links"
+      "logo logo"
+      "copyright copyright";
+    padding: 15rem 0 5rem;
+  }
+}
+
+.footer-newsletter-container {
+  grid-area: newsletter;
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.footer-newsletter-container > :first-child {
+  order: 1;
+}
+
+@media (min-width: 768px) {
+  .footer-newsletter-container {
+    width: 86.2rem;
+    margin-top: 0;
+    gap: 0;
+  }
+
+  .footer-newsletter-container > :first-child {
+    order: 0;
+  }
+}
+
+.footer-newsletter-title {
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .footer-newsletter-title {
+    font-size: 3.2rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+}
+
+.footer-newsletter-form {
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-newsletter-form {
+    margin-top: 4rem;
+  }
+}
+
+.footer-input-container {
+  position: relative;
+}
+
+.footer-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border-bottom: 1px solid hsla(0, 0%, 100%, 0.4);
+  padding: 0 4.8rem 1.5rem 0;
+  transition: border-color 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .footer-input-wrapper {
+    padding: 0 5.4rem 1.8rem 0;
+  }
+}
+
+.footer-input-wrapper:focus-within {
+  border-bottom-color: #fff;
+}
+
+.footer-input-wrapper.is-error {
+  border-bottom-color: #d92424;
+  color: #d92424;
+}
+
+.footer-input {
+  flex: 1 1;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-primary);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .footer-input {
+    font-size: 2rem;
+  }
+}
+
+.footer-input::placeholder {
+  color: hsla(0, 0%, 100%, 0.4);
+}
+
+.footer-input-wrapper.is-error .footer-input::placeholder {
+  color: #d92424;
+}
+
+.footer-newsletter-submit-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+
+.footer-newsletter-submit-btn:hover {
+  transform: translateX(0.4rem);
+}
+
+.footer-newsletter-submit-btn svg {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+.footer-newsletter-status {
+  margin-top: 1.2rem;
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  color: hsla(0, 0%, 100%, 0.72);
+}
+
+.footer-newsletter-status.is-error {
+  color: #f87171;
+}
+
+/* Contacts Row */
+.footer-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  .footer-contacts {
+    flex-direction: row;
+    gap: 10rem;
+    margin-top: 10rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-contact[data-contact="email"] {
+    order: 1;
+  }
+
+  .footer-contact[data-contact="email"] .footer-contact-value {
+    font-weight: 500;
+    font-size: 2.2rem;
+    line-height: 1;
+    text-decoration: underline;
+  }
+
+  .footer-contact[data-contact="address"] {
+    order: 2;
+  }
+
+  .footer-contact[data-contact="phone"] {
+    order: 3;
+  }
+}
+
+.footer-contact-label {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .footer-contact-label {
+    display: block;
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin-bottom: 2.5rem;
+    color: hsla(0, 0%, 100%, 0.4);
+  }
+}
+
+.footer-contact-value {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .footer-contact-value {
+    font-size: 2rem;
+    line-height: 1.5;
+  }
+}
+
+.footer-contact-value a:hover {
+  opacity: 0.78;
+}
+
+/* Navigation & Social Columns */
+.footer-links {
+  grid-area: links;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8rem;
+}
+
+.footer-links > * {
+  flex: 1 1;
+}
+
+@media (min-width: 768px) {
+  .footer-links {
+    margin-top: 0;
+  }
+}
+
+.footer-nav,
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: max-content;
+}
+
+.footer-socials {
+  text-align: left;
+}
+
+.footer-nav-link {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .footer-nav-link {
+    font-size: 3.2rem;
+    line-height: 1.1;
+  }
+}
+
+.footer-nav-link span {
+  position: relative;
+  display: block;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-nav-link span::after {
+  content: attr(data-text);
+  display: block;
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+}
+
+@media (pointer: fine) {
+  .footer-nav-link:hover span {
+    transform: translateY(-105%);
+  }
+}
+
+.footer-social-link {
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  padding-right: 3.5rem;
+  color: #fff;
+  transition: opacity 0.25s ease;
+}
+
+@media (min-width: 768px) {
+  .footer-social-link {
+    font-size: 2rem;
+    line-height: 1.5;
+    padding-right: 0;
+  }
+}
+
+.footer-social-link:hover {
+  opacity: 0.68;
+}
+
+/* Oversized A.H.M. Brand Wordmark with Scroll Reveal */
+.footer-logo {
+  grid-area: logo;
+  margin-top: 8rem;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .footer-logo {
+    margin-top: 12.5rem;
+  }
+}
+
+.footer-brand-display {
+  display: block;
+  font-family: var(--font-primary);
+  font-weight: 800;
+  font-size: 9.2rem;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: #fff;
+  user-select: none;
+  opacity: 0;
+  transform: translate3d(0, 28%, 0);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  .footer-brand-display {
+    font-size: 29rem;
+    line-height: 0.88;
+  }
+}
+
+.footer-logo.is-visible .footer-brand-display {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Copyright & Legal Sublinks Bar */
+.footer-copyright-container {
+  grid-area: copyright;
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-top: 3rem;
+  flex-direction: column;
+  font-family: var(--font-primary);
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: hsla(0, 0%, 100%, 0.4);
+}
+
+@media (min-width: 768px) {
+  .footer-copyright-container {
+    flex-direction: row;
+    font-size: 1.6rem;
+  }
+}
+
+.footer-sublinks {
+  display: flex;
+  gap: 3rem;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .footer-sublinks {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.footer-sublinks a:hover {
+  color: hsla(0, 0%, 100%, 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-brand-display,
+  .footer-nav-link span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
