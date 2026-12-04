@@ -27,6 +27,8 @@ export function AboutSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const line1Ref = useRef<HTMLSpanElement>(null);
+  const line2Ref = useRef<HTMLSpanElement>(null);
   const floatingCardRef = useRef<HTMLDivElement>(null);
   const showcaseSlidesRef = useRef<HTMLDivElement>(null);
   const marqueeTrackBackRef = useRef<HTMLDivElement>(null);
@@ -87,13 +89,17 @@ export function AboutSection() {
 
           if (headingRef.current) {
             const hRect = headingRef.current.getBoundingClientRect();
-            const enter = Math.max(0, Math.min(1, (vh - hRect.top) / (vh * 0.15)));
-            const exit = Math.max(0, Math.min(1, hRect.bottom / (vh * 0.15)));
-            const vis = Math.min(enter, exit);
-            const yOffset = (1 - vis) * 24;
-            const scale = 0.96 + vis * 0.04;
-            headingRef.current.style.opacity = vis.toFixed(3);
-            headingRef.current.style.transform = `translate3d(0, ${yOffset.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+            const hProgress = Math.max(0, Math.min(1, (vh - hRect.top) / (vh + hRect.height)));
+            const hCentered = (hProgress - 0.5) * 2;
+
+            if (line1Ref.current) {
+              line1Ref.current.style.opacity = "1";
+              line1Ref.current.style.transform = `translate3d(${(-hCentered * 42).toFixed(2)}px, 0, 0)`;
+            }
+            if (line2Ref.current) {
+              line2Ref.current.style.opacity = "1";
+              line2Ref.current.style.transform = `translate3d(${(hCentered * 42).toFixed(2)}px, 0, 0)`;
+            }
           }
 
           if (floatingCardRef.current) {
@@ -156,10 +162,14 @@ export function AboutSection() {
         <div className="about-intro-grid">
           <h2 id="about-heading" ref={headingRef} className="about-heading">
             <span className="about-heading-line">
-              <span className="about-heading-upright">Spaces Built</span>
+              <span ref={line1Ref} className="about-heading-upright">
+                Spaces Built
+              </span>
             </span>
             <span className="about-heading-line">
-              <span className="about-heading-italic">with quiet conviction.</span>
+              <span ref={line2Ref} className="about-heading-italic">
+                with quiet conviction.
+              </span>
             </span>
           </h2>
 
