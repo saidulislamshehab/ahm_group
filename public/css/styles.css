@@ -170,13 +170,20 @@ input {
 
 .brand-wordmark {
   display: inline-block;
-  font-family: var(--font-primary);
-  font-weight: 800;
-  font-size: 2.6rem;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-family: var(--font-wordmark), "Arial Black", var(--font-primary);
+  font-weight: 900;
+  font-size: 3.2rem;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
   color: #151717;
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .brand-wordmark {
+    font-size: 3.6rem;
+  }
 }
 
 .header-nav {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Montserrat } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "./globals.css";
 
@@ -13,6 +13,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const wordmarkFont = Montserrat({
+  variable: "--font-wordmark",
+  weight: ["900"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: "A.H.M. GROUP | Purchase, Rent or Sell Commercial and Residential Real Estate",
   description: "Expert agents. Real guidance. A clear path to find what’s next.",
@@ -22,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${wordmarkFont.variable} h-full antialiased`}
     >
       <head>
         <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />

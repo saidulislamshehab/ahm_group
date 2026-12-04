@@ -60,8 +60,15 @@ export function ClientReviewsSection() {
   const current = REVIEWS[activeIndex];
 
   return (
-    <section id="reviews-section" className="reviews-section" aria-label="Client Reviews">
+    <section id="reviews-section" className="reviews-section" aria-labelledby="reviews-heading">
       <div className="container">
+        <div className="reviews-header">
+          <span className="reviews-eyebrow">CLIENT STORIES &middot; VERIFIED REVIEWS</span>
+          <h2 id="reviews-heading" className="reviews-heading">
+            Trusted by <span className="reviews-heading-muted">our clients.</span>
+          </h2>
+        </div>
+
         <div className="reviews-grid">
           <div className="reviews-media">
             {REVIEWS.map((review, idx) => (

@@ -115,11 +115,11 @@
 
 /* Bottom statement */
 .identity-copy {
-  max-width: 78rem;
+  max-width: 96rem;
   font-family: var(--font-primary);
-  font-size: clamp(1.9rem, 2vw, 2.8rem);
+  font-size: clamp(2.2rem, 2.5vw, 3.6rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.42;
   letter-spacing: -0.02em;
   color: #151717;
 }
