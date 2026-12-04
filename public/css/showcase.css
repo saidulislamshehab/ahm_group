@@ -77,12 +77,13 @@
 }
 
 .building-headline {
-  font-family: var(--font-secondary);
+  font-family: "Lora", Georgia, serif;
+  font-style: italic;
   font-weight: 400;
   font-size: 3.1rem;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #151717;
   animation: showcase-text-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
