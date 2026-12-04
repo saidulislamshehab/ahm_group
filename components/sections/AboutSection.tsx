@@ -32,6 +32,14 @@ export function AboutSection() {
   const marqueeTrackFrontRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [activeIndex]);
+
+  useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
@@ -74,16 +82,18 @@ export function AboutSection() {
         if (inView) {
           const progress = (vh - rect.top) / (vh + rect.height);
           const centered = (progress - 0.5) * 2;
+          const zoomCurve = Math.sin(Math.max(0, Math.min(1, progress)) * Math.PI);
 
-          if (floatingCardRef.current && window.innerWidth >= 768) {
-            floatingCardRef.current.style.transform = `translate3d(0, ${(-centered * 28).toFixed(2)}px, 0)`;
-          } else if (floatingCardRef.current) {
-            floatingCardRef.current.style.transform = "";
+          if (floatingCardRef.current) {
+            const cardY = window.innerWidth >= 768 ? -centered * 32 : -centered * 14;
+            const cardScale = 1 + zoomCurve * 0.05;
+            floatingCardRef.current.style.transform = `translate3d(0, ${cardY.toFixed(2)}px, 0) scale(${cardScale.toFixed(4)})`;
           }
 
           if (showcaseSlidesRef.current) {
-            const imgShift = (-centered * 16).toFixed(2);
-            showcaseSlidesRef.current.style.transform = `translate3d(0, ${imgShift}px, 0) scale(1.04)`;
+            const imgShift = (-centered * 22).toFixed(2);
+            const imgScale = (1.03 + zoomCurve * 0.06).toFixed(4);
+            showcaseSlidesRef.current.style.transform = `translate3d(0, ${imgShift}px, 0) scale(${imgScale})`;
           }
         }
 
@@ -142,41 +152,36 @@ export function AboutSection() {
           </h2>
 
           <div className="about-copy-col about-reveal about-reveal--delay-1">
-            <p className="about-lead">
-              Architecture that moves with you. Guidance rooted in clarity, craft, and lasting value.
-            </p>
+            <p className="about-lead">A.H.M. Group &mdash; Shaping landmarks of enduring value.</p>
             <p className="about-body">
-              At A.H.M. GROUP, we curate residential and commercial landmarks defined by natural light, generous
-              proportion, and enduring detail&mdash;connecting discerning buyers and investors with spaces that elevate
-              everyday life.
+              A.H.M. Group is a premier real estate advisory and development firm curating signature residential and
+              commercial properties. Built on architectural integrity, prime locations, and uncompromising
+              craftsmanship, we connect discerning buyers and investors with spaces designed to last.
             </p>
-            <div className="about-signature">A.H.M. GROUP &middot; REAL ESTATE ADVISORY</div>
+            <div className="about-signature">A.H.M. GROUP &middot; REAL ESTATE ADVISORY &amp; DEVELOPMENT</div>
           </div>
         </div>
 
         <div className="about-stage-wrap about-reveal about-reveal--delay-2">
           <div ref={floatingCardRef} className="about-floating-card">
             <img
-              src="/assets/images/about/tower-night.avif"
-              alt="Illuminated modern residential tower at dusk"
+              src="/assets/images/about/landmark-exterior.jpg"
+              alt="Modern luxury residential building exterior at warm golden hour dusk"
               width={395}
               height={263}
               loading="lazy"
               decoding="async"
             />
-            <span className="about-floating-tag">Landmark Portfolio</span>
           </div>
 
           <div className="about-marquee-band">
             <div className="about-marquee about-marquee--back" aria-hidden="true">
               <div ref={marqueeTrackBackRef} className="about-marquee-track">
                 <span>
-                  PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING VALUE
-                  &middot; BESPOKE ADVISORY &middot;
+                  PRIME LOCATIONS . CONSULTANTS . TOP QUALITY MATERIALS . UNCOMPROMISING .
                 </span>
                 <span>
-                  PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING VALUE
-                  &middot; BESPOKE ADVISORY &middot;
+                  PRIME LOCATIONS . CONSULTANTS . TOP QUALITY MATERIALS . UNCOMPROMISING .
                 </span>
               </div>
             </div>
@@ -184,12 +189,10 @@ export function AboutSection() {
             <div className="about-marquee about-marquee--front" aria-hidden="true">
               <div ref={marqueeTrackFrontRef} className="about-marquee-track">
                 <span>
-                  PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING VALUE
-                  &middot; BESPOKE ADVISORY &middot;
+                  PRIME LOCATIONS . CONSULTANTS . TOP QUALITY MATERIALS . UNCOMPROMISING .
                 </span>
                 <span>
-                  PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING VALUE
-                  &middot; BESPOKE ADVISORY &middot;
+                  PRIME LOCATIONS . CONSULTANTS . TOP QUALITY MATERIALS . UNCOMPROMISING .
                 </span>
               </div>
             </div>
