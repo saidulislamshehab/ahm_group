@@ -5,26 +5,26 @@ import "./identity.css";
 
 const CHEVRONS = [
   {
-    src: "/assets/building-development/portrait-01.jpg",
-    alt: "Architectural portrait in modern residential development",
+    src: "/assets/building-development/building-03.jpg",
+    alt: "Modern architectural facade in twilight",
     parallaxY: -24,
     parallaxX: -10,
   },
   {
-    src: "/assets/interior-design/interior-01.webp",
-    alt: "Sunlit contemporary living room interior",
+    src: "/assets/interior-design/interior-05.webp",
+    alt: "Moody contemporary architectural living space",
     parallaxY: 18,
     parallaxX: -3,
   },
   {
-    src: "/assets/interior-design/interior-03.webp",
-    alt: "Refined dining and architectural interior space",
+    src: "/assets/interior-design/interior-07.webp",
+    alt: "Refined dark-toned residential interior",
     parallaxY: -18,
     parallaxX: 3,
   },
   {
-    src: "/assets/building-development/portrait-02.jpg",
-    alt: "Architectural advisor portrait outside modern facade",
+    src: "/assets/building-development/building-05.jpg",
+    alt: "Contemporary residential tower architecture",
     parallaxY: 24,
     parallaxX: 10,
   },
