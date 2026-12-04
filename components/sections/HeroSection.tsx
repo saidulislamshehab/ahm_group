@@ -97,7 +97,7 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
     function applyScrollFrame(p: number, cloudLeftIntroY: number, cloudRightIntroY: number) {
       const houseY = -40 * p;
       const houseScale = 1 + 0.3 * p;
-      const houseOpacity = 1 - seg(p, 0.3, 0.1);
+      const houseOpacity = 1 - seg(p, 0.38, 0.12);
 
       if (heroHouseRef.current) {
         heroHouseRef.current.style.transform = `translate3d(0, ${houseY}%, 0) scale(${houseScale})`;
@@ -120,7 +120,7 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
       }
 
       if (heroContentRef.current) {
-        const contentOpacity = 1 - seg(p, 0, 0.2);
+        const contentOpacity = 1 - seg(p, 0, 0.18);
         const contentY = 20 * p;
         const contentScale = 1 - 0.1 * p;
         heroContentRef.current.style.opacity = `${contentOpacity}`;
@@ -129,11 +129,11 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
       }
 
       if (heroLogoRef.current) {
-        const fadeIn = seg(p, 0.1, 0.01);
-        const fadeOut = seg(p, 0.28, 0.2);
+        const fadeIn = seg(p, 0.22, 0.04);
+        const fadeOut = seg(p, 0.48, 0.17);
         heroLogoRef.current.style.opacity = `${clamp(fadeIn * (1 - fadeOut), 0, 1)}`;
 
-        const drawProgress = seg(p, 0.1, 0.3);
+        const drawProgress = seg(p, 0.22, 0.3);
         heroLogoPaths.forEach((path, idx) => {
           const len = pathLengths[idx];
           path.style.strokeDashoffset = `${len * (1 - drawProgress)}`;
@@ -141,7 +141,7 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
       }
 
       if (heroCompositeRef.current) {
-        heroCompositeRef.current.style.opacity = `${seg(p, 0.3, 0.1)}`;
+        heroCompositeRef.current.style.opacity = `${seg(p, 0.38, 0.12)}`;
       }
     }
 
@@ -250,11 +250,12 @@ export function HeroSection({ onOpenModal, isModalOpen }: HeroSectionProps) {
         <div id="hero-content" ref={heroContentRef} className="hero-content">
           <div className="container">
             <div id="hero-title" ref={heroTitleRef} className="hero-title">
-              <h1>Find What Moves You</h1>
+              <h1>Building Better Space</h1>
             </div>
             <div id="hero-text" ref={heroTextRef} className="hero-text">
               <p>
-                Expert agents. Real guidance. <span className="em">A clear path to find what’s next.</span>
+                Thoughtful architecture. Lasting value.{" "}
+                <span className="em">Spaces crafted for how you live and work.</span>
               </p>
             </div>
             <div id="hero-actions" ref={heroActionsRef} className="hero-actions">
