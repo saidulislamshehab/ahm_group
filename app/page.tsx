@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { AboutSection } from "@/components/AboutSection";
 
 export default function Home() {
   return (
@@ -333,193 +334,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about-section" className="about-section" aria-labelledby="about-heading">
-          <div className="container">
-            <div className="about-chapter-bar about-reveal">
-              <span>01 / ABOUT A.H.M. GROUP</span>
-              <span>ARCHITECTURE &middot; ADVISORY &middot; LIVING</span>
-            </div>
-
-            <div className="about-intro-grid">
-              <h2 id="about-heading" className="about-heading about-reveal">
-                <span className="about-heading-line">
-                  <span className="about-heading-upright">Spaces Built</span>
-                </span>
-                <span className="about-heading-line">
-                  <span className="about-heading-italic">with quiet conviction.</span>
-                </span>
-              </h2>
-
-              <div className="about-copy-col about-reveal about-reveal--delay-1">
-                <p className="about-lead">
-                  Architecture that moves with you. Guidance rooted in clarity, craft, and lasting value.
-                </p>
-                <p className="about-body">
-                  At A.H.M. GROUP, we curate residential and commercial landmarks defined by natural light, generous
-                  proportion, and enduring detail&mdash;connecting discerning buyers and investors with spaces that
-                  elevate everyday life.
-                </p>
-                <div className="about-signature">A.H.M. GROUP &middot; REAL ESTATE ADVISORY</div>
-              </div>
-            </div>
-
-            <div className="about-stage-wrap about-reveal about-reveal--delay-2">
-              <div className="about-floating-card">
-                <img
-                  src="/assets/images/about/tower-night.avif"
-                  alt="Illuminated modern residential tower at dusk"
-                  width={395}
-                  height={263}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="about-floating-tag">Landmark Portfolio</span>
-              </div>
-
-              <div className="about-marquee-band">
-                <div className="about-marquee about-marquee--back" aria-hidden="true">
-                  <div className="about-marquee-track">
-                    <span>
-                      PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING
-                      VALUE &middot; BESPOKE ADVISORY &middot;
-                    </span>
-                    <span>
-                      PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING
-                      VALUE &middot; BESPOKE ADVISORY &middot;
-                    </span>
-                  </div>
-                </div>
-
-                <div className="about-marquee about-marquee--front" aria-hidden="true">
-                  <div className="about-marquee-track">
-                    <span>
-                      PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING
-                      VALUE &middot; BESPOKE ADVISORY &middot;
-                    </span>
-                    <span>
-                      PRIME LOCATIONS &middot; ARCHITECTURAL CRAFT &middot; UNCOMPROMISING QUALITY &middot; ENDURING
-                      VALUE &middot; BESPOKE ADVISORY &middot;
-                    </span>
-                  </div>
-                </div>
-
-                <div className="about-showcase">
-                  <div className="about-showcase-slides">
-                    <div
-                      className="about-slide is-active"
-                      data-eyebrow="01 / INTERIORS"
-                      data-title="Spaces that flow with light and proportion"
-                    >
-                      <img
-                        src="/assets/images/about/interior-living.webp"
-                        alt="Integrated modern living and kitchen interior with warm wood paneling"
-                        width={1280}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div
-                      className="about-slide"
-                      data-eyebrow="02 / RESIDENCES"
-                      data-title="Crafted for a life, extraordinary"
-                    >
-                      <img
-                        src="/assets/images/about/interior-dining.webp"
-                        alt="Contemporary dining and living room with bespoke architectural lighting"
-                        width={1280}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div
-                      className="about-slide"
-                      data-eyebrow="03 / SANCTUARY"
-                      data-title="Where city energy meets serene outdoor living"
-                    >
-                      <img
-                        src="/assets/images/about/terrace-garden.webp"
-                        alt="Landscaped architectural terrace garden"
-                        width={1280}
-                        height={720}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-                  <div className="about-showcase-scrim"></div>
-                  <div className="about-showcase-overlay">
-                    <div>
-                      <div className="about-showcase-eyebrow" data-about-eyebrow>
-                        01 / INTERIORS
-                      </div>
-                      <h3 className="about-showcase-title" data-about-caption>
-                        Spaces that flow with light and proportion
-                      </h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="about-controls-bar">
-                <div className="about-progress-group">
-                  <span className="about-counter" data-about-counter>
-                    01 / 03
-                  </span>
-                  <div className="about-progress-tracks" role="group" aria-label="Select architectural highlight">
-                    <button type="button" className="about-progress-btn is-active" aria-label="Slide 1" aria-pressed="true" />
-                    <button type="button" className="about-progress-btn" aria-label="Slide 2" aria-pressed="false" />
-                    <button type="button" className="about-progress-btn" aria-label="Slide 3" aria-pressed="false" />
-                  </div>
-                </div>
-
-                <div className="about-nav-actions">
-                  <div className="about-arrow-group">
-                    <button type="button" className="about-square-btn" data-about-prev aria-label="Previous highlight">
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M19 12H5m0 0 6 6m-6-6 6-6"
-                        />
-                      </svg>
-                    </button>
-                    <button type="button" className="about-square-btn" data-about-next aria-label="Next highlight">
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M5 12h14m0 0-6 6m6-6-6-6"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-
-                  <a className="button-round color-primary" href="https://www.findrealestate.com/about">
-                    <div className="button-content">
-                      <div className="button-round-text">
-                        <span data-text="Our Story">Our Story</span>
-                      </div>
-                      <span className="button-icon-after">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                          <path
-                            fill="currentColor"
-                            d="m20.78 12.531-6.75 6.75a.75.75 0 1 1-1.06-1.061l5.47-5.47H3.75a.75.75 0 1 1 0-1.5h14.69l-5.47-5.469a.75.75 0 1 1 1.06-1.061l6.75 6.75a.75.75 0 0 1 0 1.061"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <AboutSection />
       </main>
 
       <div id="find-properties-modal" className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -551,7 +366,6 @@ export default function Home() {
       </div>
 
       <Script src="/js/main.js" strategy="afterInteractive" />
-      <Script src="/js/about.js" strategy="afterInteractive" />
     </>
   );
 }
