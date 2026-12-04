@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
 
 type DrawerSubmenuKey = "join" | "paperwork" | "resources" | "company" | null;
 
 export function SiteHeader() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const [expandedSubmenu] = useState<DrawerSubmenuKey>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -80,7 +88,16 @@ export function SiteHeader() {
 
             <div className="header-nav" aria-hidden="true" />
 
-            <div className="header-actions">
+            <div className="header-actions" style={{ display: "flex", alignItems: "center", gap: "2rem" }}>
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                aria-label="Toggle dark mode"
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+              >
+                {mounted && resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+
               <button
                 type="button"
                 className="menu-trigger-btn"
