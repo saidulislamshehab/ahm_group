@@ -197,8 +197,8 @@ export function Footer() {
           </div>
 
           <div ref={logoRef} className={`footer-logo${logoVisible ? " is-visible" : ""}`}>
-            <span className="footer-brand-display" aria-label="A.H.M.">
-              A.H.M.
+            <span className="footer-brand-display" aria-label="AHM">
+              AHM
             </span>
           </div>
 
